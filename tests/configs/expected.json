@@ -1,0 +1,22 @@
+{
+ "fgt-full-multivdom.conf": {"vendor":"Fortinet","hostname":"PLANT-X-FW01","rules":5,"hits":{"10":822,"20":0,"30":19},
+   "fw-default-deny":"pass","fw-allow-any":"pass","fw-wide-srcdst":"warn","fw-any-service":"warn","fw-least-privilege":"warn",
+   "fw-anti-spoofing":"pass","fw-insecure-mgmt":"pass","fw-syslog":"pass","fw-auth":"pass","fw-admin-timeout":"pass",
+   "fw-strong-crypto":"pass","fw-trusted-hosts":"pass","fw-unlogged-permit":"warn","fw-unused-rules":"warn"},
+ "fgt-compact-weak.conf": {"vendor":"Fortinet","hostname":"PLANT-Y-FW02","rules":3,
+   "fw-default-deny":"pass","fw-allow-any":"fail","fw-wide-srcdst":"fail","fw-any-service":"warn","fw-least-privilege":"fail",
+   "fw-anti-spoofing":"warn","fw-insecure-mgmt":"fail","fw-syslog":"fail","fw-auth":"warn","fw-admin-timeout":"pass",
+   "fw-strong-crypto":"warn","fw-trusted-hosts":"fail","fw-unlogged-permit":"warn","fw-unused-rules":"na"},
+ "asa-running-and-show.txt": {"vendor":"Cisco ASA","hostname":"PLANT-Z-ASA01","rules":7,"hits":{"OT-L3_IN/2":0,"OT-L3_IN/3":42,"OUTSIDE_IN/1":5},
+   "fw-default-deny":"pass","fw-allow-any":"pass","fw-wide-srcdst":"warn","fw-any-service":"warn","fw-least-privilege":"fail",
+   "fw-anti-spoofing":"pass","fw-insecure-mgmt":"pass","fw-syslog":"pass","fw-auth":"pass","fw-admin-timeout":"pass",
+   "fw-strong-crypto":"pass","fw-trusted-hosts":"pass","fw-unlogged-permit":"warn","fw-unused-rules":"warn"},
+ "ios-xe-running-and-show.txt": {"vendor":"Cisco IOS","hostname":"PLANT-W-RTR01","rules":5,"hits":{"L3-TO-L2/10":1234,"L3-TO-L2/20":0,"L3-TO-L2/30":7,"L3-TO-L2/40":2},
+   "fw-default-deny":"warn","fw-allow-any":"pass","fw-wide-srcdst":"warn","fw-any-service":"warn","fw-least-privilege":"fail",
+   "fw-anti-spoofing":"warn","fw-insecure-mgmt":"fail","fw-syslog":"pass","fw-auth":"warn","fw-admin-timeout":"warn",
+   "fw-strong-crypto":"warn","fw-trusted-hosts":"warn","fw-unlogged-permit":"warn","fw-unused-rules":"warn"},
+ "panos-zones.xml": {"vendor":"Palo Alto","hostname":"PLANT-V-PA01","rules":3,
+   "fw-default-deny":"pass","fw-allow-any":"pass","fw-wide-srcdst":"warn","fw-any-service":"warn","fw-least-privilege":"fail",
+   "fw-anti-spoofing":"warn","fw-insecure-mgmt":"fail","fw-syslog":"pass","fw-auth":"pass","fw-admin-timeout":"pass",
+   "fw-strong-crypto":"pass","fw-trusted-hosts":"pass","fw-unlogged-permit":"warn","fw-unused-rules":"na"}
+}

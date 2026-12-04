@@ -1,0 +1,26 @@
+# Changelog
+
+## Firewall Review 1.2 (2026-12-04)
+
+Analysis
+- Address and service objects and groups are resolved for FortiGate, Cisco and PAN-OS. A group that contains `all`, a network of /16 or wider and a range of 1,000+ ports are now reported.
+- FortiGate configurations are read as a tree, so nested blocks (VDOMs, per-interface IPv6, per-admin dashboards) no longer cut a section short.
+- FortiGate: a policy without `set action` is a deny (the FortiOS default); `logtraffic utm` without a security profile counts as not logging; settings left at their defaults in `show` are treated as their default values.
+- FortiGate: anti-spoofing no longer fails on the default `strict-src-check disable`; tunnel, loopback, down and unaddressed interfaces are not assessed; `asymroute` is reported.
+- FortiGate: syslog passes when any syslog or FortiAnalyzer target is enabled (a disabled syslog block no longer hides an enabled FortiAnalyzer).
+- Authentication: a server definition alone no longer passes. Administrators must log in through it (FortiGate `remote-auth`/wildcard admin, ASA `aaa authentication ... console`, IOS vty login lists, PAN-OS authentication profile).
+- Hit counts from `diagnose firewall iprope show 100004` (FortiGate) and `show access-list` / `show access-lists` (Cisco). New check: Unused rules (zero hits).
+- Cisco ASA: `show access-list` expansion lines are not counted twice; only ACLs bound with `access-group` are assessed; `inactive` and `log disable` are honoured; uRPF, management sources, SSH timeout and cipher level use ASA commands. `http server enable` (ASDM over HTTPS) is no longer reported as plain HTTP.
+- Cisco IOS: sequence numbers, wildcard masks and object-groups; `exec-timeout 0 0` fails; vty lines without central authentication or an access-class are reported.
+- PAN-OS: zone protection must be applied to zones; the management port's own Telnet/HTTP settings and interface management profiles are checked.
+
+Look and feel
+- Plant Defence logo in the sidebar, browser tab and PDF report.
+- Report details are entered and printed in the order Organisation, Site / station, Reviewer, Document classification. "Assessor" is now "Reviewer".
+- The top bar and Help link to plantdefence.net for questions and ideas.
+- Plainer page and finding texts. The "100% local" indicator is removed; the Help still explains that nothing leaves the machine.
+- Help lists what each check looks at.
+
+## Firewall Review 1.1 (2026-12-03)
+
+- First version.

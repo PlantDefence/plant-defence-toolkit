@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<config version="11.1.0" urldb="paloaltonetworks">
+  <mgt-config>
+    <users>
+      <entry name="admin"><phash>EXAMPLE</phash><permissions><role-based><superuser>yes</superuser></role-based></permissions></entry>
+    </users>
+  </mgt-config>
+  <shared>
+    <log-settings><syslog><entry name="SIEM"><server><entry name="s1"><server>10.70.99.30</server></entry></server></entry></syslog></log-settings>
+    <server-profile><radius><entry name="RADIUS-OT"><server><entry name="nps-1"><ip-address>10.70.99.40</ip-address></entry></server></entry></radius></server-profile>
+    <authentication-profile><entry name="ADMIN-RADIUS"><method><radius><server-profile>RADIUS-OT</server-profile></radius></method></entry></authentication-profile>
+    <ssl-tls-service-profile><entry name="MGMT-TLS"><protocol-settings><min-version>tls1-2</min-version></protocol-settings></entry></ssl-tls-service-profile>
+  </shared>
+  <devices>
+    <entry name="localhost.localdomain">
+      <deviceconfig>
+        <system>
+          <hostname>PLANT-V-PA01</hostname>
+          <authentication-profile>ADMIN-RADIUS</authentication-profile>
+          <permitted-ip><entry name="10.70.99.0/24"/></permitted-ip>
+          <service><disable-telnet>no</disable-telnet><disable-http>yes</disable-http></service>
+        </system>
+        <setting><management><idle-timeout>10</idle-timeout></management></setting>
+      </deviceconfig>
+      <network>
+        <profiles>
+          <interface-management-profile><entry name="PING-ONLY"><ping>yes</ping></entry></interface-management-profile>
+          <zone-protection-profile><entry name="ZP-OT"><discard-ip-spoof>yes</discard-ip-spoof></entry></zone-protection-profile>
+        </profiles>
+      </network>
+      <vsys>
+        <entry name="vsys1">
+          <zone>
+            <entry name="OT-L2"><network><layer3><member>ethernet1/2</member></layer3><zone-protection-profile>ZP-OT</zone-protection-profile></network></entry>
+            <entry name="OT-L3"><network><layer3><member>ethernet1/3</member></layer3></network></entry>
+          </zone>
+          <address>
+            <entry name="ALL-NET"><ip-netmask>0.0.0.0/0</ip-netmask></entry>
+            <entry name="SCADA-SRV"><ip-netmask>10.20.1.20</ip-netmask></entry>
+            <entry name="HIST-01"><ip-netmask>10.20.1.10/32</ip-netmask></entry>
+            <entry name="OPS-MIRROR"><ip-netmask>10.30.1.15</ip-netmask></entry>
+          </address>
+          <address-group><entry name="VENDORS"><static><member>ALL-NET</member></static></entry></address-group>
+          <service><entry name="svc-tcp-high"><protocol><tcp><port>1024-65535</port></tcp></protocol></entry></service>
+          <rulebase>
+            <security>
+              <rules>
+                <entry name="Hist">
+                  <from><member>OT-L2</member></from><to><member>OT-L3</member></to>
+                  <source><member>HIST-01</member></source><destination><member>OPS-MIRROR</member></destination>
+                  <application><member>opc-ua</member></application><service><member>application-default</member></service>
+                  <action>allow</action><log-end>yes</log-end>
+                </entry>
+                <entry name="Vendor-Access">
+                  <from><member>OT-L3</member></from><to><member>OT-L2</member></to>
+                  <source><member>VENDORS</member></source><destination><member>SCADA-SRV</member></destination>
+                  <application><member>any</member></application><service><member>svc-tcp-high</member></service>
+                  <action>allow</action>
+                </entry>
+                <entry name="Deny-all">
+                  <from><member>any</member></from><to><member>any</member></to>
+                  <source><member>any</member></source><destination><member>any</member></destination>
+                  <application><member>any</member></application><service><member>any</member></service>
+                  <action>deny</action><log-end>yes</log-end>
+                </entry>
+              </rules>
+            </security>
+          </rulebase>
+        </entry>
+      </vsys>
+    </entry>
+  </devices>
+</config>

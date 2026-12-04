@@ -1,0 +1,80 @@
+Building configuration...
+
+Current configuration : 4321 bytes
+!
+version 17.9
+service timestamps debug datetime msec
+hostname PLANT-W-RTR01
+!
+aaa new-model
+aaa authentication login default local
+aaa authentication login VTY group tacacs+ local
+!
+tacacs server ISE-1
+ address ipv4 10.10.50.40
+ key 7 EXAMPLE
+!
+object-group network OT-HMI
+ host 10.20.1.21
+ host 10.20.1.22
+!
+object-group service S7
+ tcp eq 102
+!
+interface GigabitEthernet0/0/0
+ description to-L3
+ ip address 10.30.0.2 255.255.255.252
+ ip access-group L3-TO-L2 in
+ ip verify unicast source reachable-via rx
+!
+interface GigabitEthernet0/0/1
+ description L2-OT
+ ip address 10.20.1.1 255.255.255.0
+!
+interface GigabitEthernet0
+ vrf forwarding Mgmt-intf
+ ip address 10.10.50.6 255.255.255.0
+!
+interface Loopback0
+ ip address 10.255.0.1 255.255.255.255
+!
+ip http server
+ip http secure-server
+ip ssh version 2
+!
+ip access-list extended L3-TO-L2
+ 10 permit tcp object-group OT-HMI host 10.20.1.50 eq 502 log
+ 20 permit tcp 10.30.0.0 0.0.255.255 10.20.1.0 0.0.0.255 eq 102
+ 30 permit object-group S7 host 10.30.1.40 any
+ 40 permit ip host 10.30.1.40 host 10.20.1.60
+ip access-list extended MGMT-ONLY
+ 10 permit tcp 10.10.50.0 0.0.0.255 any eq 22
+ip access-list standard VTY-ACL
+ 10 permit 10.10.50.0 0.0.0.255
+!
+logging host 10.10.50.30
+snmp-server community ot-ro RO
+!
+line con 0
+ exec-timeout 0 0
+line vty 0 4
+ access-class VTY-ACL in
+ exec-timeout 30 0
+ login authentication VTY
+ transport input ssh
+line vty 5 15
+ exec-timeout 10 0
+ transport input telnet ssh
+!
+end
+
+PLANT-W-RTR01#show access-lists
+Standard IP access list VTY-ACL
+    10 permit 10.10.50.0, wildcard bits 0.0.0.255 (15 matches)
+Extended IP access list L3-TO-L2
+    10 permit tcp object-group OT-HMI host 10.20.1.50 eq 502 log (1234 matches)
+    20 permit tcp 10.30.0.0 0.0.255.255 10.20.1.0 0.0.0.255 eq 102
+    30 permit object-group S7 host 10.30.1.40 any (7 matches)
+    40 permit ip host 10.30.1.40 host 10.20.1.60 (2 matches)
+Extended IP access list MGMT-ONLY
+    10 permit tcp 10.10.50.0 0.0.0.255 any eq 22

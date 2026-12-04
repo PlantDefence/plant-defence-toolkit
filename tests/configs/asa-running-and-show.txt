@@ -1,0 +1,108 @@
+: Saved
+:
+: Serial Number: EXAMPLE0000
+: Hardware:   ASA5516, 8192 MB RAM, CPU Atom C2000 series 2416 MHz, 1 CPU (8 cores)
+:
+ASA Version 9.16(4)
+!
+hostname PLANT-Z-ASA01
+names
+name 10.20.1.10 HIST-01
+!
+interface GigabitEthernet1/1
+ nameif outside
+ security-level 0
+ ip address 203.0.113.2 255.255.255.248
+!
+interface GigabitEthernet1/2
+ nameif ot-l2
+ security-level 100
+ ip address 10.20.1.1 255.255.255.0
+!
+interface GigabitEthernet1/3
+ nameif ot-l3
+ security-level 90
+ ip address 10.30.1.1 255.255.255.0
+!
+interface GigabitEthernet1/4
+ shutdown
+ no nameif
+ no security-level
+ no ip address
+!
+interface Management1/1
+ management-only
+ nameif management
+ security-level 100
+ ip address 10.10.50.5 255.255.255.0
+!
+object network PLC-NET
+ subnet 10.20.1.64 255.255.255.224
+object network ENG-WS-01
+ host 10.30.1.40
+object network CORP-WIDE
+ subnet 10.0.0.0 255.0.0.0
+object-group network OT-SERVERS
+ network-object object PLC-NET
+ network-object host 10.20.1.10
+object-group service MODBUS tcp
+ port-object eq 502
+object-group service OPC-DA
+ service-object tcp destination eq 135
+ service-object tcp destination range 1024 65535
+access-list OT-L3_IN remark Engineering to PLCs
+access-list OT-L3_IN extended permit tcp object ENG-WS-01 object-group OT-SERVERS object-group MODBUS log
+access-list OT-L3_IN extended permit object-group OPC-DA object CORP-WIDE host HIST-01
+access-list OT-L3_IN extended permit ip any any inactive
+access-list OT-L3_IN extended deny ip any any log
+access-list OUTSIDE_IN extended permit tcp any host 10.20.1.10 eq https
+access-list OUTSIDE_IN extended deny ip any any log
+access-list VPN-SITE extended permit ip 10.20.0.0 255.255.0.0 192.168.100.0 255.255.255.0
+access-list SPLIT standard permit 10.20.0.0 255.255.0.0
+!
+access-group OUTSIDE_IN in interface outside
+access-group OT-L3_IN in interface ot-l3
+!
+logging enable
+logging timestamp
+logging host management 10.10.50.30
+!
+aaa-server ISE protocol tacacs+
+aaa-server ISE (management) host 10.10.50.40
+ key *****
+aaa authentication ssh console ISE LOCAL
+aaa authentication http console ISE LOCAL
+http server enable
+http 10.10.50.0 255.255.255.0 management
+ssh 10.10.50.0 255.255.255.0 management
+ssh timeout 5
+ssh version 2
+ssh cipher encryption high
+ssl server-version tlsv1.2
+telnet timeout 5
+ip verify reverse-path interface outside
+ip verify reverse-path interface ot-l2
+ip verify reverse-path interface ot-l3
+crypto map OUTSIDE_MAP 10 match address VPN-SITE
+snmp-server group NMS v3 priv
+snmp-server user nms NMS v3 encrypted auth sha256 EXAMPLE priv aes 256 EXAMPLE
+: end
+
+PLANT-Z-ASA01# show access-list
+access-list cached ACL log flows: total 0, denied 0 (deny-flow-max 4096)
+            alert-interval 300
+access-list OT-L3_IN; 6 elements; name hash: 0x1a2b3c4d
+access-list OT-L3_IN line 1 remark Engineering to PLCs
+access-list OT-L3_IN line 2 extended permit tcp object ENG-WS-01 object-group OT-SERVERS object-group MODBUS log informational interval 300 (hitcnt=0) 0x5e6f7a8b
+  access-list OT-L3_IN line 2 extended permit tcp host 10.30.1.40 10.20.1.64 255.255.255.224 eq 502 log informational interval 300 (hitcnt=0) 0x11111111
+  access-list OT-L3_IN line 2 extended permit tcp host 10.30.1.40 host 10.20.1.10 eq 502 log informational interval 300 (hitcnt=0) 0x22222222
+access-list OT-L3_IN line 3 extended permit object-group OPC-DA object CORP-WIDE host 10.20.1.10 0x33333333
+  access-list OT-L3_IN line 3 extended permit tcp 10.0.0.0 255.0.0.0 host 10.20.1.10 eq 135 (hitcnt=12) 0x44444444
+  access-list OT-L3_IN line 3 extended permit tcp 10.0.0.0 255.0.0.0 host 10.20.1.10 range 1024 65535 (hitcnt=30) 0x55555555
+access-list OT-L3_IN line 4 extended permit ip any any inactive (hitcnt=0) (inactive) 0x66666666
+access-list OT-L3_IN line 5 extended deny ip any any log informational interval 300 (hitcnt=97) 0x77777777
+access-list OUTSIDE_IN; 2 elements; name hash: 0x8a8a8a8a
+access-list OUTSIDE_IN line 1 extended permit tcp any host 10.20.1.10 eq https (hitcnt=5) 0x88888888
+access-list OUTSIDE_IN line 2 extended deny ip any any log informational interval 300 (hitcnt=1200) 0x99999999
+access-list VPN-SITE; 1 elements; name hash: 0x9b9b9b9b
+access-list VPN-SITE line 1 extended permit ip 10.20.0.0 255.255.0.0 192.168.100.0 255.255.255.0 (hitcnt=0) 0xaaaaaaaa
