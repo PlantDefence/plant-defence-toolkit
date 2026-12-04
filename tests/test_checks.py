@@ -17,15 +17,14 @@ with sync_playwright() as p:
         text = (CFG / name).read_text()
         res = pg.evaluate("""([n, t]) => { const a = auditFirewallConfig(n, t);
           return { vendor: a.vendor, hostname: a.hostname, rules: a.rules.length, note: a.diag.note,
-                   hits: Object.fromEntries(a.rules.filter(r => r.hitcnt != null).map(r => [r.acl === 'policy' ? String(r.line) : r.acl + '/' + r.line, r.hitcnt])),
                    results: a.results.map(r => [r.id, r.status, r.detail]) }; }""", [name, text])
         print(f"\n=== {name}: {res['vendor']} / {res['hostname']} / {res['rules']} rules")
         print("    diag:", res["note"])
         for k in ("vendor", "hostname", "rules"):
             if res[k] != exp[k]: print(f"  !! {k}: got {res[k]!r}, expected {exp[k]!r}"); fails += 1
-        if "hits" in exp:
-            for k, v in exp["hits"].items():
-                if res["hits"].get(k) != v: print(f"  !! hits[{k}]: got {res['hits'].get(k)!r}, expected {v}"); fails += 1
+        got = {cid for cid, _, _ in res["results"]}
+        want = {k for k in exp if k.startswith("fw-")}
+        if got != want: print(f"  !! check list differs: missing {sorted(want - got)}, extra {sorted(got - want)}"); fails += 1
         for cid, st, det in res["results"]:
             want = exp.get(cid)
             mark = "  " if want == st else "!!"

@@ -116,7 +116,7 @@
 
     <section class="tab active" id="tab-firewallaudit">
       <div class="page-title"><h1>Firewall Review</h1></div>
-      <p class="page-sub">Upload your firewall configurations and the tool runs <span id="fw-check-count">14</span> checks on each one. It reads FortiGate configs (including VDOMs), Palo Alto PAN-OS XML exports and Cisco ASA and IOS configs. It also looks inside address and service groups, so a group that hides "all" still gets flagged. The unused-rule check needs hit counts: on FortiGate, add the output of <code style="font-family:var(--mono);font-size:11.5px;background:var(--surface-alt);padding:1px 5px;border-radius:3px">diagnose firewall iprope show 100004</code> to the end of the file. On Cisco, add the <code style="font-family:var(--mono);font-size:11.5px;background:var(--surface-alt);padding:1px 5px;border-radius:3px">show access-list</code> output.</p>
+      <p class="page-sub">Upload your firewall configurations and the tool runs <span id="fw-check-count">13</span> checks on each one. It reads FortiGate configs (including VDOMs), Palo Alto PAN-OS XML exports and Cisco ASA and IOS configs. It also looks inside address and service groups, so a group that hides "all" still gets flagged.</p>
 
       <div class="panel fw-support" style="margin-bottom:18px">
         <div class="panel-body">
@@ -141,12 +141,12 @@
             <div class="fw-support-card">
               <div class="fw-support-vendor">Cisco ASA <span class="pill warn">BEST EFFORT</span></div>
               <div class="fw-support-os">Objects and object-groups expanded; ACLs bound with access-group assessed</div>
-              <div class="fw-support-how"><code>show running-config</code> + <code>show access-list</code> &middot; .txt / .cfg</div>
+              <div class="fw-support-how"><code>show running-config</code> &middot; .txt / .cfg</div>
             </div>
             <div class="fw-support-card">
               <div class="fw-support-vendor">Cisco IOS / IOS-XE <span class="pill warn">BEST EFFORT</span></div>
               <div class="fw-support-os">Extended ACLs applied to interfaces, object-groups, wildcard masks</div>
-              <div class="fw-support-how"><code>show running-config</code> + <code>show access-lists</code> &middot; .txt / .cfg</div>
+              <div class="fw-support-how"><code>show running-config</code> &middot; .txt / .cfg</div>
             </div>
           </div>
           <div class="fw-support-foot"><strong>Not supported yet:</strong> Check Point, Juniper SRX, Sophos, SonicWall, WatchGuard and other vendors. Their files are listed but not analysed, and every check shows N/A.</div>
@@ -157,7 +157,7 @@
         <div class="kpi"><div class="kpi-label">Firewalls Audited</div><div class="kpi-value" id="fw-kpi-total">—</div><div class="kpi-meta">config files parsed</div></div>
         <div class="kpi ok"><div class="kpi-label">Checks Passed</div><div class="kpi-value" id="fw-kpi-pass">—</div><div class="kpi-meta">across all firewalls</div></div>
         <div class="kpi crit"><div class="kpi-label">Critical Failures</div><div class="kpi-value" id="fw-kpi-fail">—</div><div class="kpi-meta">deny-any · auth · insecure mgmt</div></div>
-        <div class="kpi warn"><div class="kpi-label">Warnings</div><div class="kpi-value" id="fw-kpi-warn">—</div><div class="kpi-meta">unused rules · wildcards · logging</div></div>
+        <div class="kpi warn"><div class="kpi-label">Warnings</div><div class="kpi-value" id="fw-kpi-warn">—</div><div class="kpi-meta">wildcards · timeouts · logging</div></div>
       </div>
 
       <div class="filter-bar">
@@ -229,10 +229,10 @@
               <table class="help-table">
                 <thead><tr><th>Source</th><th>Format</th><th>Purpose</th></tr></thead>
                 <tbody>
-                  <tr><td>Fortinet FortiGate</td><td>.conf / .txt</td><td><span class="pill ok">SUPPORTED</span> <code>show full-configuration</code>, including VDOM configurations. Audited for policy, management-plane, credential and logging hardening. Append <code>diagnose firewall iprope show 100004</code> output for hit counts.</td></tr>
+                  <tr><td>Fortinet FortiGate</td><td>.conf / .txt</td><td><span class="pill ok">SUPPORTED</span> <code>show full-configuration</code>, including VDOM configurations. Audited for policy, management-plane, credential and logging hardening.</td></tr>
                   <tr><td>Palo Alto PAN-OS</td><td>.xml</td><td><span class="pill ok">SUPPORTED</span> XML configuration export from the firewall or Panorama.</td></tr>
-                  <tr><td>Cisco ASA</td><td>.txt / .cfg</td><td><span class="pill warn">BEST EFFORT</span> <code>show running-config</code> plus <code>show access-list</code>. Objects, object-groups and names are expanded; only ACLs bound with <code>access-group</code> are assessed, so VPN and NAT selector ACLs are left out. Not yet confirmed on a wide range of real exports.</td></tr>
-                  <tr><td>Cisco IOS / IOS-XE</td><td>.txt / .cfg</td><td><span class="pill warn">BEST EFFORT</span> <code>show running-config</code>, plus <code>show access-lists</code> for hit counts. Named and numbered extended ACLs applied with <code>ip access-group</code>, object-groups and wildcard masks. Not yet confirmed on a wide range of real exports.</td></tr>
+                  <tr><td>Cisco ASA</td><td>.txt / .cfg</td><td><span class="pill warn">BEST EFFORT</span> <code>show running-config</code>. Objects, object-groups and names are expanded; only ACLs bound with <code>access-group</code> are assessed, so VPN and NAT selector ACLs are left out. Not yet confirmed on a wide range of real exports.</td></tr>
+                  <tr><td>Cisco IOS / IOS-XE</td><td>.txt / .cfg</td><td><span class="pill warn">BEST EFFORT</span> <code>show running-config</code>. Named and numbered extended ACLs applied with <code>ip access-group</code>, object-groups and wildcard masks. Not yet confirmed on a wide range of real exports.</td></tr>
                   <tr><td>Other vendors</td><td>Any</td><td>Check Point, Juniper SRX, Sophos, SonicWall, WatchGuard and others are not supported yet. Their files are listed but every check shows N/A.</td></tr>
                 </tbody>
               </table>

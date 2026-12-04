@@ -1,4 +1,4 @@
-// Vendor detection, PAN-OS rule reading and the 14 firewall checks.
+// Vendor detection, PAN-OS rule reading and the 13 firewall checks.
 const FW_VENDOR_PATTERNS = [
   { re: /^#\s*config-version\s*=\s*(?:FGT|FGR|FWF|FG\d)/im, name: 'Fortinet' },
   { re: /^config system global[\s\S]*?config firewall policy/im, name: 'Fortinet' },
@@ -123,7 +123,6 @@ function parsePanosRules(xmlText) {
       app: appStr,
       log,
       disabled,
-      hitcnt: null,
       profiles: hasProfiles ? (profGroup.join(', ') || 'set') : '',
       raw: `rule "${name}": ${panosJoin(from) || 'any'}→${panosJoin(to) || 'any'}, src=${panosJoin(src) || 'any'}, dst=${panosJoin(dst) || 'any'}, svc=${svcStr}${appStr ? ', app=' + appStr : ''}, action=${actionRaw || '?'}${disabled ? ' [DISABLED]' : ''}`.slice(0, 240)
     });
@@ -349,18 +348,6 @@ function fwCheckAntiSpoofing(text, vendor) {
   if (asym.length)
     return { status: 'warn', detail: `src-check is on for ${enabled} interface(s), but asymroute is enabled (${asym.join(', ')}), which relaxes reverse-path and stateful checks.` };
   return { status: 'pass', detail: `Reverse-path forwarding (src-check) on all ${enabled} routed interface(s)${defaulted ? ` (${defaulted} by FortiOS default)` : ''}${strict ? ', strict mode' : ''}. Forged source IPs are dropped.${notes.length ? ' ' + notes.join('; ') + '.' : ''}` };
-}
-
-// Only permit rules count. A deny-all with zero hits is expected.
-function fwCheckUnusedRules(rules) {
-  const active = activeRules(rules);
-  const permits = active.filter(r => r.action === 'permit');
-  const withHits = permits.filter(r => r.hitcnt != null);
-  if (!withHits.length) return { status: 'na', detail: 'No hit-count data in the uploaded config (Cisco: include `show access-list` output; FortiGate: append `diagnose firewall iprope show 100004` or annotate policies with hits=N).' };
-  const zero = withHits.filter(r => r.hitcnt === 0);
-  const cover = withHits.length < permits.length ? ` Hit counts found for ${withHits.length} of ${permits.length} permit rules.` : '';
-  if (!zero.length) return { status: 'pass', detail: `All ${withHits.length} permit rule(s) with hit-count data have been hit at least once.${cover}` };
-  return { status: 'warn', detail: `${zero.length} of ${withHits.length} permit rule(s) have zero hits since the counters were last reset. Review them for removal. First: ${pdtRuleRef(zero[0])}.${cover}` };
 }
 
 // ASA 'http server enable' is ASDM over HTTPS, so it is not plain HTTP.
@@ -700,8 +687,7 @@ const FIREWALL_CHECKS = [
   { id: 'fw-admin-timeout',    name: 'Admin Session Timeout',         severity: 'warn', run: (text, rules, vendor) => fwCheckAdminTimeout(text, vendor) },
   { id: 'fw-strong-crypto',    name: 'Strong Cryptography',           severity: 'warn', run: (text, rules, vendor) => fwCheckStrongCrypto(text, vendor) },
   { id: 'fw-trusted-hosts',    name: 'Admin Trusted Hosts / Mgmt ACL', severity: 'crit', run: (text, rules, vendor) => fwCheckAdminTrustedHosts(text, vendor) },
-  { id: 'fw-unlogged-permit',  name: 'Logging on Permit Rules',       severity: 'info', run: (text, rules, vendor) => fwCheckUnloggedPermit(rules) },
-  { id: 'fw-unused-rules',     name: 'Unused Rules (Zero Hits)',      severity: 'info', run: (text, rules, vendor) => fwCheckUnusedRules(rules) }
+  { id: 'fw-unlogged-permit',  name: 'Logging on Permit Rules',       severity: 'info', run: (text, rules, vendor) => fwCheckUnloggedPermit(rules) }
 ];
 
 // Unsupported vendors get N/A on every check rather than a misleading pass.
@@ -740,13 +726,12 @@ function auditFirewallConfig(filename, text) {
     hasSystemGlobal: /^[ \t]*config system global\b/im.test(text),
     hasSystemAdmin: /^[ \t]*config system admin\b/im.test(text),
     vdom: /^\s*config vdom\b/im.test(text),
-    withHits: rules.filter(r => r.hitcnt != null).length,
     unresolved: meta.unresolved || [],
     note: (isForti
       ? (rules.length ? `Parsed ${rules.length} FortiGate policies (${dis} disabled).`
                       : 'FortiGate detected but no policies parsed. Check the config contains a "config firewall policy" block.')
       : vendor === 'Palo Alto'
-        ? (rules.length ? `Parsed ${rules.length} PAN-OS security rules (${dis} disabled). Hit counts aren't present in the config XML.`
+        ? (rules.length ? `Parsed ${rules.length} PAN-OS security rules (${dis} disabled).`
                         : 'Palo Alto detected but no security rules parsed. Verify the XML contains a rulebase/security/rules section.')
         : (vendor === 'Cisco ASA' || vendor === 'Cisco IOS')
           ? (rules.length ? `Parsed ${rules.length} ${vendor} access-list entries (${dis} inactive).`

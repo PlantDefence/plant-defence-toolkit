@@ -1,5 +1,5 @@
 // Plant Defence Toolkit: Firewall Review. Version, website and page state.
-const APP_VERSION = '1.2';
+const APP_VERSION = '1.3';
 // Shown in the top bar and the Help for questions and ideas.
 const PD_WEBSITE = 'https://plantdefence.net';
 

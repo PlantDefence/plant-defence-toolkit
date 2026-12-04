@@ -1,5 +1,10 @@
 # Changelog
 
+## Firewall Review 1.3 (2026-12-04)
+
+- Removed the Unused rules (zero hits) check. Firewall Review now runs 13 checks.
+- Hit counts are no longer read. FortiGate files no longer need `diagnose firewall iprope show 100004` output, and Cisco ASA and IOS need only `show running-config`. Files that still contain `show access-list` output are read as before.
+
 ## Firewall Review 1.2 (2026-12-04)
 
 Analysis

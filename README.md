@@ -29,15 +29,15 @@ The file needs nothing else: the PDF library and all styling are built in, and i
 |---|---|---|
 | Fortinet FortiGate (FortiOS) | Supported | `show full-configuration` (.conf / .txt), including VDOM configurations |
 | Palo Alto Networks (PAN-OS) | Supported | XML configuration export from the firewall or Panorama (.xml) |
-| Cisco ASA | Best effort | `show running-config` plus `show access-list` (.txt / .cfg) |
-| Cisco IOS / IOS-XE | Best effort | `show running-config` plus `show access-lists` (.txt / .cfg) |
+| Cisco ASA | Best effort | `show running-config` (.txt / .cfg) |
+| Cisco IOS / IOS-XE | Best effort | `show running-config` (.txt / .cfg) |
 | Check Point, Juniper SRX, Sophos, SonicWall, WatchGuard, others | Not supported yet | Files are listed, but every check shows N/A |
 
 Address and service objects and groups are resolved before rules are judged, so a group that contains `all`, a `/8` network object or a `1024-65535` service is reported. Cisco ACLs are assessed only when they are applied to traffic (`access-group` / `ip access-group`); VPN, NAT and other selector ACLs are left out. The Cisco parsers are marked best effort because they have been tested on sample exports, not yet on a wide range of real ones.
 
-**Hit counts** (for the unused-rule check): on FortiGate, append the output of `diagnose firewall iprope show 100004` to the configuration file; on Cisco, include `show access-list` (ASA) or `show access-lists` (IOS) output in the same file. PAN-OS XML exports carry no hit counts.
-
 ### Checks
+
+Each firewall is run through 13 checks.
 
 | Check | Severity | What is checked |
 |---|---|---|
@@ -54,7 +54,6 @@ Address and service objects and groups are resolved before rules are judged, so 
 | Strong cryptography | Medium | Weak ciphers and TLS 1.0/1.1 are refused for management. |
 | Admin trusted hosts / management ACL | Critical | Management access is limited to known source addresses. |
 | Logging on permit rules | Info | Permit rules log allowed traffic. |
-| Unused rules (zero hits) | Info | Permit rules with zero hits since the counters were reset. Needs hit counts in the file. |
 
 ### Try it
 
@@ -93,7 +92,3 @@ See [CHANGELOG.md](CHANGELOG.md).
 ## Third-party software
 
 See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
-
-## Licence
-
-The code is released under the MIT licence (see LICENSE). The Plant Defence name and logo are not covered by this licence.

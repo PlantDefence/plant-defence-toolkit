@@ -208,7 +208,7 @@ function pdfFwChecksApplied(model) {
   ]));
   y += 4;
   y = pdfSubhead(y, 'Limitations');
-  y = pdfParagraph(y, 'This is a static review of configuration text. It does not test reachability, routing, NAT or the traffic that actually flows through the firewall. Checks that need information the file does not contain report N/A rather than a pass. Hit counters only cover the period since they were last reset. The results support, but do not replace, a review by an engineer who knows the site and its zone and conduit model.', { size: 9, color: 'muted' });
+  y = pdfParagraph(y, 'This is a static review of configuration text. It does not test reachability, routing, NAT or the traffic that actually flows through the firewall. Checks that need information the file does not contain report N/A rather than a pass. The results support, but do not replace, a review by an engineer who knows the site and its zone and conduit model.', { size: 9, color: 'muted' });
 }
 
 const FW_CHECK_HELP = {
@@ -224,8 +224,7 @@ const FW_CHECK_HELP = {
   'fw-admin-timeout':   'Idle management sessions close within 10 minutes.',
   'fw-strong-crypto':   'Weak ciphers and TLS 1.0/1.1 are refused for management.',
   'fw-trusted-hosts':   'Management access is limited to known source addresses (trusted hosts, permitted-ip, ssh/http sources, vty access-class).',
-  'fw-unlogged-permit': 'Permit rules log allowed traffic. FortiGate "security events" logging without a security profile logs nothing.',
-  'fw-unused-rules':    'Permit rules with zero hits since the counters were reset. Needs hit counts in the file.'
+  'fw-unlogged-permit': 'Permit rules log allowed traffic. FortiGate "security events" logging without a security profile logs nothing.'
 };
 
 function fillModuleText() {

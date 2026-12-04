@@ -209,30 +209,6 @@ function pdtForti(text) {
 function pdtV(sets, key, def) { const v = sets && sets[key]; return v && v.length && v[0] !== '' ? v[0] : def; }
 function pdtVs(sets, key) { return ((sets && sets[key]) || []).filter(x => x !== ''); }
 
-// Hit counts from 'diagnose firewall iprope show 100004'. Older builds leave out
-// 'hit count' when it is zero, so the packet count is used then.
-function pdtFortiHits(text) {
-  const out = {};
-  const segs = [];
-  const cmdRe = /\biprope6?\s+(?:show|list)\s+(0*[0-9a-f]+)\b/gi;
-  const cmds = []; let m;
-  while ((m = cmdRe.exec(text))) cmds.push({ grp: m[1].replace(/^0+/, ''), start: m.index + m[0].length, at: m.index });
-  if (!cmds.length) segs.push(text);
-  else cmds.forEach((c, i) => { if (c.grp === '100004') segs.push(text.slice(c.start, i + 1 < cmds.length ? cmds[i + 1].at : undefined)); });
-  for (const seg of segs) {
-    const marks = []; const idxRe = /(?:^|\s)idx[=:](\d+)/gm; let mm;
-    while ((mm = idxRe.exec(seg))) marks.push({ id: mm[1], pos: mm.index });
-    marks.forEach((k, i) => {
-      const chunk = seg.slice(k.pos, i + 1 < marks.length ? marks[i + 1].pos : undefined);
-      const hit = /hit count[:=]\s*(\d+)/i.exec(chunk);
-      const pkts = /\bpkts(?:\/bytes)?[:=]\s*(\d+)/i.exec(chunk);
-      if (!hit && !pkts) return;
-      out[k.id] = (out[k.id] || 0) + Number(hit ? hit[1] : pkts[1]);
-    });
-  }
-  return out;
-}
-
 const PDT_FG_UTM_KEYS = ['av-profile', 'webfilter-profile', 'dnsfilter-profile', 'emailfilter-profile', 'ips-sensor',
   'application-list', 'file-filter-profile', 'dlp-profile', 'dlp-sensor', 'voip-profile', 'waf-profile', 'icap-profile',
   'ssh-filter-profile', 'videofilter-profile', 'casb-profile', 'sctp-filter-profile', 'virtual-patch-profile', 'profile-group'];
@@ -323,11 +299,7 @@ function pdtFortiPolicies(text) {
     return [Object.assign(pdtUnresolved(name), { span: 1 })];
   };
 
-  const hits = pdtFortiHits(text);
-  const hasAnnotations = /#\s*(?:hits?|pkts)\s*[:=]\s*\d/i.test(text);
   const policyNodes = [...F.get('firewall policy'), ...F.get('firewall policy6')];
-  const idCount = {};
-  policyNodes.forEach(({ node }) => node.edits.forEach(e => { idCount[e.id] = (idCount[e.id] || 0) + 1; }));
   const multiVdom = F.vdoms.length > 1;
   const rules = [];
   for (const { node, vdom } of policyNodes) {
@@ -353,14 +325,6 @@ function pdtFortiPolicies(text) {
       const utm = PDT_FG_UTM_KEYS.filter(k => pdtV(s, k, ''));
       const comments = pdtV(s, 'comments', '');
       const srcintf = pdtVs(s, 'srcintf').join(','), dstintf = pdtVs(s, 'dstintf').join(',');
-
-      let hitcnt = null, hitFrom = null;
-      if (hits[e.id] != null && idCount[e.id] === 1) { hitcnt = hits[e.id]; hitFrom = 'iprope'; }
-      if (hitcnt == null) { const hm = comments.match(/hits?\s*[:=]\s*(\d+)/i); if (hm) { hitcnt = parseInt(hm[1], 10); hitFrom = 'comments'; } }
-      if (hitcnt == null && hasAnnotations) {
-        const am = text.match(new RegExp(`#\\s*(?:hits?|pkts)\\s*[:=]\\s*(\\d+)\\s*[\\r\\n]+\\s*edit\\s+${id}\\b`, 'i'));
-        if (am) { hitcnt = parseInt(am[1], 10); hitFrom = 'annotation'; }
-      }
       const srcShow = isdbSrc ? 'ISDB:' + isdbNames('internet-service-src').join(',') : srcNames.join(',');
       const dstShow = isdbDst ? 'ISDB:' + isdbNames('internet-service').join(',') : dstNames.join(',');
       const svcShow = isdbDst ? '(Internet Service ports)' : svcNames.join(',');
@@ -370,7 +334,7 @@ function pdtFortiPolicies(text) {
         src: srcShow || '(not set)', dst: dstShow || '(not set)', service: svcShow || '(not set)',
         log: logtraffic === 'all' || (logtraffic === 'utm' && utm.length > 0),
         logtraffic, utm,
-        hitcnt, hitFrom, status, disabled: status === 'disable',
+        status, disabled: status === 'disable',
         nat: pdtV(s, 'nat', 'disable') === 'enable',
         srcNegate: srcNeg, dstNegate: dstNeg,
         srcintf, dstintf, comments,
@@ -390,7 +354,6 @@ function pdtFortiPolicies(text) {
   }
   rules.meta = {
     unresolved: [...unresolved],
-    hitSource: Object.keys(hits).length ? 'iprope' : (rules.some(r => r.hitcnt != null) ? 'comments' : null),
     vdoms: F.vdoms
   };
   return rules;
@@ -464,7 +427,7 @@ function pdtCiscoObjects(lines) {
 }
 
 // Reads extended ACLs from running-config and from show access-list(s) output.
-// An ACL found in both is read once, from the show output, which has the hit counts.
+// An ACL found in both is read once, from the show output.
 function pdtCiscoParse(text, vendor) {
   const isAsa = vendor === 'Cisco ASA';
   const lines = text.split(/\r?\n/);
@@ -581,12 +544,12 @@ function pdtCiscoParse(text, vendor) {
     };
   };
   const strip = (s) => {
-    let hit = null, inactive = false;
+    let inactive = false;
     s = s.replace(/\s+0x[0-9a-f]+\s*$/i, '');
-    s = s.replace(/\(hitcnt=(\d+)\)/i, (_, n) => { hit = Number(n); return ''; });
-    s = s.replace(/\((\d+)\s+match(?:es)?\)/i, (_, n) => { hit = Number(n); return ''; });
+    s = s.replace(/\(hitcnt=\d+\)/i, '');
+    s = s.replace(/\(\d+\s+match(?:es)?\)/i, '');
     if (/\(inactive\)/i.test(s)) { inactive = true; s = s.replace(/\(inactive\)/ig, ''); }
-    return { s: s.replace(/\s+/g, ' ').trim(), hit, inactive };
+    return { s: s.replace(/\s+/g, ' ').trim(), inactive };
   };
 
   const fromShow = new Set();
@@ -597,14 +560,14 @@ function pdtCiscoParse(text, vendor) {
   }
   const rules = [];
   const counters = {};
-  const pushAce = (acl, lineNo, body, rawLine, viaShow, hitFromLine, inactiveFlag) => {
+  const pushAce = (acl, lineNo, body, rawLine, inactiveFlag) => {
     const T = body.split(/\s+/).filter(Boolean);
     if (!/^(permit|deny)$/i.test(T[0] || '')) return null;
     const a = parseAce(T);
     const r = {
       acl, line: lineNo, action: a.action,
       src: a.srcText, dst: a.dstText, service: a.service,
-      log: a.log, hitcnt: hitFromLine, hitFrom: hitFromLine != null ? 'show' : null,
+      log: a.log,
       disabled: a.inactive || inactiveFlag,
       seq: !isAsa,
       raw: rawLine.slice(0, 240)
@@ -614,26 +577,17 @@ function pdtCiscoParse(text, vendor) {
     return r;
   };
   let block = null;
-  let lastAsaParent = null;
   for (const raw of lines) {
     const line = raw.replace(/\s+$/, '');
     let m;
     if (!line.trim()) continue;
     if (/^\S/.test(line)) block = null;
 
-    // ASA expands object groups into indented lines. They are not extra rules;
-    // their hit counts are added to the parent line.
-    if ((m = /^\s+access-list\s+(\S+)\s+line\s+(\d+)\s+extended\s/.exec(line))) {
-      const c = strip(line);
-      if (lastAsaParent && lastAsaParent.acl === m[1] && lastAsaParent.line === Number(m[2]) && lastAsaParent.hitFromChildren && c.hit != null)
-        lastAsaParent.hitcnt = (lastAsaParent.hitcnt || 0) + c.hit;
-      continue;
-    }
+    // ASA expands object groups into indented lines. They are not extra rules.
+    if (/^\s+access-list\s+\S+\s+line\s+\d+\s+extended\s/.test(line)) continue;
     if ((m = /^access-list\s+(\S+)\s+line\s+(\d+)\s+extended\s+(.*)$/i.exec(line))) {
       const c = strip(m[3]);
-      const r = pushAce(m[1], Number(m[2]), c.s, strip(line).s, true, c.hit, c.inactive);
-      if (r && c.hit == null) { r.hitFromChildren = true; r.hitFrom = 'show'; }
-      lastAsaParent = r;
+      pushAce(m[1], Number(m[2]), c.s, strip(line).s, c.inactive);
       continue;
     }
     if ((m = /^access-list\s+(\S+)\s+extended\s+(.*)$/i.exec(line))) {
@@ -641,7 +595,7 @@ function pdtCiscoParse(text, vendor) {
       counters[acl] = (counters[acl] || 0) + 1;
       if (fromShow.has(acl)) continue;
       const c = strip(m[2]);
-      pushAce(acl, counters[acl], c.s, c.s ? strip(line).s : line, false, c.hit, c.inactive);
+      pushAce(acl, counters[acl], c.s, c.s ? strip(line).s : line, c.inactive);
       continue;
     }
     if ((m = /^access-list\s+(\S+)\s+(?:line\s+\d+\s+)?remark\b/i.exec(line))) { counters[m[1]] = (counters[m[1]] || 0) + 1; continue; }
@@ -650,7 +604,7 @@ function pdtCiscoParse(text, vendor) {
       if (!((n >= 100 && n <= 199) || (n >= 2000 && n <= 2699))) continue;
       counters[m[1]] = (counters[m[1]] || 0) + 10;
       const c = strip(m[2]);
-      pushAce(m[1], counters[m[1]], c.s, strip(line).s, false, c.hit, c.inactive);
+      pushAce(m[1], counters[m[1]], c.s, strip(line).s, c.inactive);
       continue;
     }
     if ((m = /^ip access-list\s+extended\s+(\S+)/i.exec(line))) { block = fromShow.has(m[1]) ? { skip: true } : { acl: m[1], n: 0 }; continue; }
@@ -661,8 +615,7 @@ function pdtCiscoParse(text, vendor) {
       if (!lm) continue;
       block.n += 10;
       const c = strip(lm[2] + ' ' + lm[3]);
-      // IOS prints no match count for an entry that was never hit.
-      pushAce(block.acl, lm[1] ? Number(lm[1]) : block.n, c.s, strip(line).s, false, c.hit != null ? c.hit : (block.show ? 0 : null), c.inactive);
+      pushAce(block.acl, lm[1] ? Number(lm[1]) : block.n, c.s, strip(line).s, c.inactive);
     }
   }
 
@@ -678,7 +631,6 @@ function pdtCiscoParse(text, vendor) {
   if (bound.size) rules.forEach(r => { if (!bound.has(r.acl)) r.unbound = true; });
   rules.meta = {
     unresolved: [...unresolved],
-    hitSource: rules.some(r => r.hitcnt != null) ? 'show' : null,
     bound: [...bound],
     unboundAcls: [...new Set(rules.filter(r => r.unbound).map(r => r.acl))]
   };
@@ -710,7 +662,7 @@ function pdtPanosDoc(text) {
 function pdtPanosEnrich(text, rules) {
   const doc = pdtPanosDoc(text);
   const unresolved = new Set();
-  rules.meta = { unresolved: [], hitSource: null };
+  rules.meta = { unresolved: [] };
   if (!doc) return rules;
   const byName = sel => { const o = {}; doc.querySelectorAll(sel).forEach(e => { const n = e.getAttribute('name'); if (n) o[n] = e; }); return o; };
   const addr = byName('address > entry'), addrGrp = byName('address-group > entry');

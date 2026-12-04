@@ -125,7 +125,6 @@ config firewall service custom
 end
 config firewall policy
     edit 10
-        set comments "hits=5122"
         set name "Historian-replication"
         set srcintf "port2"
         set dstintf "port3"
@@ -137,7 +136,6 @@ config firewall policy
         set logtraffic all
     next
     edit 20
-        set comments "hits=0"
         set name "Engineering-to-controllers"
         set srcintf "port3"
         set dstintf "port2"
@@ -149,7 +147,6 @@ config firewall policy
         set logtraffic all
     next
     edit 30
-        set comments "hits=8840"
         set name "Time-sync"
         set srcintf "port2"
         set dstintf "port3"
@@ -161,7 +158,6 @@ config firewall policy
         set logtraffic all
     next
     edit 99
-        set comments "hits=312"
         set name "Deny-and-log"
         set srcintf "any"
         set dstintf "any"
