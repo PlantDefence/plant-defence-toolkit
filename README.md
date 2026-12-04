@@ -93,3 +93,7 @@ See [CHANGELOG.md](CHANGELOG.md).
 ## Third-party software
 
 See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+## Licence
+
+The code is released under the MIT licence (see LICENSE). The Plant Defence name and logo are not covered by this licence.
