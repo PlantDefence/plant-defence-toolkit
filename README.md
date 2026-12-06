@@ -8,12 +8,13 @@ Free OT security tools that run entirely on your own machine. Each tool is a sin
 |---|---|---|
 | Firewall Review | [`firewall-review.html`](firewall-review.html) | Reviews firewall configurations for permissive rules, insecure management access, weak authentication and missing logging. Exports CSV and a PDF report. |
 | Switch Review | [`switch-review.html`](switch-review.html) | Reviews managed switch configurations for insecure management access, weak password settings, SNMP v1/v2c, VLAN 1 use, time synchronisation and logging. Exports CSV and a PDF report. |
+| GPO Review | [`gpo-review.html`](gpo-review.html) | Compares the password, account lockout and audit policy of Windows systems with a baseline you set in the tool. Exports CSV and a PDF report. |
 
 ## Download and run offline
 
-These tools are meant to run on your own machine, not on a website. Firewall and switch configurations contain sensitive information, so nothing here asks you to upload them anywhere.
+These tools are meant to run on your own machine, not on a website. Configurations and policy reports contain sensitive information, so nothing here asks you to upload them anywhere.
 
-1. Download the tool you need (`firewall-review.html` or `switch-review.html`) from the latest release on the **Releases** page (on the right of this repository).
+1. Each tool has its own releases. On the **Releases** page (on the right of this repository), open the newest release of the tool you need and download its HTML file (`firewall-review.html`, `switch-review.html` or `gpo-review.html`).
 2. Check that the file has not been altered. Compare its SHA-256 hash with the value in `SHA256SUMS.txt` from the same release, for example:
    - Windows PowerShell: `Get-FileHash .\switch-review.html -Algorithm SHA256`
    - Windows command prompt: `certutil -hashfile switch-review.html SHA256`
@@ -96,6 +97,39 @@ Each switch is run through 12 checks. Junos is checked for idle timeout, login b
 
 Open `switch-review.html`, go to **Data Sources** and click **Load** on *Demo Configurations*: two Cisco IOS switches, one Arista EOS and one Juniper Junos, all with invented names and private IP ranges.
 
+## GPO Review
+
+### Supported reports
+
+| Report | Support | How to export |
+|---|---|---|
+| Effective policy per system (recommended) | Supported | `gpresult /h <hostname>_RSOP.html /scope computer`, run from an elevated command prompt on each system |
+| GPO report | Supported | Group Policy Management Console: right-click the GPO, **Save Report**, HTML |
+| Reports in other languages than English, XML reports (`gpresult /x`) | Not supported yet | Files are listed, but every setting shows N/A |
+
+Reports from gpresult and GPMC are usually saved as UTF-16; the tool reads that as well as UTF-8. A setting that Group Policy does not set is not in the report: the system then uses its local value, which the report does not show, so the result is N/A (check it on the system with `net accounts` or `auditpol /get /category:*`). Only settings that apply count: gpresult run without administrator rights has no computer settings, and a GPO whose computer settings are disabled, or that is not linked anywhere, gives N/A. When a report contains advanced audit policy, Windows applies it instead of the basic audit policy, so the basic audit settings show N/A with the advanced values listed. Zero has its own meaning: a maximum password age of 0 never expires and a lockout threshold of 0 never locks (both weakest), while a lockout duration of 0 keeps an account locked until an administrator unlocks it (strictest).
+
+### Baseline
+
+Every report is compared with a baseline that you can change on the **Baseline** page of the tool: edit a value, or switch a setting off to leave it out. A setting that is stricter than the baseline counts as compliant. The baseline is saved in your browser, and **Export baseline** / **Import baseline** move it between computers as a JSON file. The PDF report lists the baseline that was applied.
+
+| Setting | Default baseline |
+|---|---|
+| Minimum password length | 14 characters |
+| Maximum password age | 365 days |
+| Minimum password age | 1 day |
+| Password must meet complexity requirements | Enabled |
+| Account lockout threshold | 5 invalid logon attempts |
+| Account lockout duration | 15 minutes |
+| Reset account lockout counter after | 15 minutes |
+| Audit account logon events, account management, logon events, policy change, privilege use, system events | Success, Failure |
+| Audit object access, directory service access | Failure |
+| Audit process tracking | No auditing |
+
+### Try it
+
+Open `gpo-review.html`, go to **Data Sources** and click **Load** on *Demo Reports*: four systems from gpresult (one of them run without administrator rights) and one GPO report, all with invented names.
+
 ## Privacy
 
 - Files are read and analysed inside your browser and are never transmitted.
@@ -108,7 +142,7 @@ These are static reviews of configuration text. They do not test reachability, r
 
 ## Building from source
 
-`firewall-review.html` and `switch-review.html` in the repository root are generated. To change a tool, edit its files under `src/<tool>/` and rebuild all tools, or one:
+`firewall-review.html`, `switch-review.html` and `gpo-review.html` in the repository root are generated. To change a tool, edit its files under `src/<tool>/` and rebuild all tools, or one:
 
 ```
 python3 build.py
@@ -121,10 +155,11 @@ To check the analysis after a change (needs Python Playwright):
 
 - `python3 tests/test_checks.py` runs the firewall samples in `tests/configs/` (FortiGate full and compact, Cisco ASA, Cisco IOS-XE and PAN-OS) and compares every check with `tests/configs/expected.json`.
 - `python3 tests/test_switch_checks.py` runs the switch samples in `tests/configs/switch/` (Cisco IOS-XE and IOS, a Cisco router, Arista EOS, Junos in both formats, NX-OS and Aruba) and compares every check with `tests/configs/switch/expected.json`.
+- `python3 tests/test_gpo_checks.py` runs the Group Policy samples in `tests/configs/gpo/` (gpresult reports in UTF-16 and UTF-8, with basic and advanced audit policy, without administrator rights and in German; GPMC reports that are linked, not linked and disabled; an unrelated page) and compares every setting with `tests/configs/gpo/expected.json`, also after baseline changes.
 
 ## Questions and ideas
 
-A result that looks wrong, a firewall or switch you would like supported, or an idea for a new check? Get in touch through the Plant Defence website: [plantdefence.net](https://plantdefence.net). Please don't send configuration files. Describe the problem, or share a short excerpt with addresses and names removed.
+A result that looks wrong, a firewall, switch or report you would like supported, or an idea for a new check? Get in touch through the Plant Defence website: [plantdefence.net](https://plantdefence.net). Please don't send configuration files. Describe the problem, or share a short excerpt with addresses and names removed.
 
 ## Changes
 

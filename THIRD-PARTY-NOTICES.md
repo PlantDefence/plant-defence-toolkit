@@ -2,7 +2,7 @@
 
 ## jsPDF 4.2.1
 
-Used by the Firewall Review and Switch Review tools to generate PDF reports. Embedded in `firewall-review.html` and `switch-review.html`; source copies in `src/firewall-review/vendor/` and `src/switch-review/vendor/`.
+Used by the Firewall Review, Switch Review and GPO Review tools to generate PDF reports. Embedded in `firewall-review.html`, `switch-review.html` and `gpo-review.html`; a source copy is in each tool's `src/<tool>/vendor/` folder.
 
 - Project: https://github.com/parallax/jsPDF
 - Licence: MIT

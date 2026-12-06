@@ -1,0 +1,239 @@
+{
+ "files": {
+  "hmi-07_RSOP.html": {
+   "kind": "rsop",
+   "system": "HMI-07",
+   "pw-minlen": "pass",
+   "pw-maxage": "pass",
+   "pw-minage": "pass",
+   "pw-complex": "pass",
+   "lo-threshold": "pass",
+   "lo-duration": "pass",
+   "lo-reset": "pass",
+   "au-acctlogon": "pass",
+   "au-acctmgmt": "pass",
+   "au-object": "fail",
+   "au-system": "pass",
+   "au-ds": "na",
+   "au-process": "pass",
+   "au-policy": "pass",
+   "au-logon": "pass",
+   "au-privilege": "fail"
+  },
+  "ews-03_RSOP.html": {
+   "kind": "rsop",
+   "system": "EWS-03",
+   "pw-minlen": "pass",
+   "pw-maxage": "pass",
+   "pw-minage": "pass",
+   "pw-complex": "pass",
+   "lo-threshold": "pass",
+   "lo-duration": "pass",
+   "lo-reset": "pass",
+   "au-acctlogon": "pass",
+   "au-acctmgmt": "pass",
+   "au-object": "pass",
+   "au-system": "fail",
+   "au-ds": "pass",
+   "au-process": "pass",
+   "au-policy": "fail",
+   "au-logon": "pass",
+   "au-privilege": "pass"
+  },
+  "hist-02_RSOP.html": {
+   "kind": "rsop",
+   "system": "HIST-02",
+   "pw-minlen": "fail",
+   "pw-maxage": "pass",
+   "pw-minage": "pass",
+   "pw-complex": "pass",
+   "lo-threshold": "na",
+   "lo-duration": "na",
+   "lo-reset": "na",
+   "au-acctlogon": "na",
+   "au-acctmgmt": "na",
+   "au-object": "na",
+   "au-system": "na",
+   "au-ds": "na",
+   "au-process": "na",
+   "au-policy": "na",
+   "au-logon": "na",
+   "au-privilege": "na"
+  },
+  "eng-laptop-12_RSOP.html": {
+   "kind": "rsop",
+   "system": "ENG-LT-12",
+   "pw-minlen": "na",
+   "pw-maxage": "na",
+   "pw-minage": "na",
+   "pw-complex": "na",
+   "lo-threshold": "na",
+   "lo-duration": "na",
+   "lo-reset": "na",
+   "au-acctlogon": "na",
+   "au-acctmgmt": "na",
+   "au-object": "na",
+   "au-system": "na",
+   "au-ds": "na",
+   "au-process": "na",
+   "au-policy": "na",
+   "au-logon": "na",
+   "au-privilege": "na"
+  },
+  "hmi-08_RSOP_de.html": {
+   "kind": "unknown",
+   "system": "HMI-08",
+   "pw-minlen": "na",
+   "pw-maxage": "na",
+   "pw-minage": "na",
+   "pw-complex": "na",
+   "lo-threshold": "na",
+   "lo-duration": "na",
+   "lo-reset": "na",
+   "au-acctlogon": "na",
+   "au-acctmgmt": "na",
+   "au-object": "na",
+   "au-system": "na",
+   "au-ds": "na",
+   "au-process": "na",
+   "au-policy": "na",
+   "au-logon": "na",
+   "au-privilege": "na"
+  },
+  "Default Domain Policy.html": {
+   "kind": "gpo",
+   "system": "Default Domain Policy",
+   "pw-minlen": "fail",
+   "pw-maxage": "fail",
+   "pw-minage": "pass",
+   "pw-complex": "pass",
+   "lo-threshold": "fail",
+   "lo-duration": "na",
+   "lo-reset": "na",
+   "au-acctlogon": "na",
+   "au-acctmgmt": "na",
+   "au-object": "na",
+   "au-system": "na",
+   "au-ds": "na",
+   "au-process": "na",
+   "au-policy": "na",
+   "au-logon": "na",
+   "au-privilege": "na"
+  },
+  "Old OT Baseline 2019.html": {
+   "kind": "gpo",
+   "system": "Old OT Baseline 2019",
+   "pw-minlen": "na",
+   "pw-maxage": "na",
+   "pw-minage": "na",
+   "pw-complex": "na",
+   "lo-threshold": "na",
+   "lo-duration": "na",
+   "lo-reset": "na",
+   "au-acctlogon": "na",
+   "au-acctmgmt": "na",
+   "au-object": "na",
+   "au-system": "na",
+   "au-ds": "na",
+   "au-process": "na",
+   "au-policy": "na",
+   "au-logon": "na",
+   "au-privilege": "na"
+  },
+  "OT Servers Hardening.html": {
+   "kind": "gpo",
+   "system": "OT Servers Hardening",
+   "pw-minlen": "na",
+   "pw-maxage": "na",
+   "pw-minage": "na",
+   "pw-complex": "na",
+   "lo-threshold": "na",
+   "lo-duration": "na",
+   "lo-reset": "na",
+   "au-acctlogon": "na",
+   "au-acctmgmt": "na",
+   "au-object": "na",
+   "au-system": "na",
+   "au-ds": "na",
+   "au-process": "na",
+   "au-policy": "na",
+   "au-logon": "na",
+   "au-privilege": "na"
+  },
+  "plant-intranet-page.html": {
+   "kind": "unknown",
+   "system": "plant-intranet-page",
+   "pw-minlen": "na",
+   "pw-maxage": "na",
+   "pw-minage": "na",
+   "pw-complex": "na",
+   "lo-threshold": "na",
+   "lo-duration": "na",
+   "lo-reset": "na",
+   "au-acctlogon": "na",
+   "au-acctmgmt": "na",
+   "au-object": "na",
+   "au-system": "na",
+   "au-ds": "na",
+   "au-process": "na",
+   "au-policy": "na",
+   "au-logon": "na",
+   "au-privilege": "na"
+  }
+ },
+ "baseline_cases": [
+  {
+   "file": "Default Domain Policy.html",
+   "change": {
+    "pw-minlen": {
+     "value": 12,
+     "check": true
+    }
+   },
+   "expect": {
+    "pw-minlen": "pass"
+   }
+  },
+  {
+   "file": "hmi-07_RSOP.html",
+   "change": {
+    "au-privilege": {
+     "value": "Success, Failure",
+     "check": false
+    },
+    "au-object": {
+     "value": "No auditing",
+     "check": true
+    }
+   },
+   "expect": {
+    "au-privilege": null,
+    "au-object": "pass"
+   }
+  },
+  {
+   "file": "ews-03_RSOP.html",
+   "change": {
+    "lo-duration": {
+     "value": 0,
+     "check": true
+    }
+   },
+   "expect": {
+    "lo-duration": "pass"
+   }
+  },
+  {
+   "file": "hmi-07_RSOP.html",
+   "change": {
+    "lo-threshold": {
+     "value": 0,
+     "check": true
+    }
+   },
+   "expect": {
+    "lo-threshold": "pass"
+   }
+  }
+ ]
+}

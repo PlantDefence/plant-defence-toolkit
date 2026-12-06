@@ -1,5 +1,14 @@
 # Changelog
 
+## GPO Review 1.0 (2026-12-06)
+
+- First version. Compares the password, account lockout and audit policy of Windows systems with a baseline: 16 settings, from minimum password length to audit privilege use.
+- Reads gpresult /h reports (effective policy per system, with the GPO that set each value) and GPMC GPO reports, in UTF-16 or UTF-8.
+- Baseline page: change any value or switch a setting off. The baseline is saved in the browser and can be exported and imported as a JSON file. The PDF report lists the baseline that was applied.
+- A setting that is stricter than the baseline counts as compliant. A setting that Group Policy does not set shows N/A, because the report cannot show its local value.
+- gpresult reports without computer settings, GPOs that are disabled or not linked, and basic audit settings that advanced audit policy overrides all show N/A with the reason.
+- Same look, report details, PDF report, CSV export and privacy model as the other tools; only the baseline and the day or night mode are kept in the browser.
+
 ## Firewall Review 1.3.1 (2026-12-06)
 
 - Removed leftover code and unused styles that were not part of this tool. No change to the checks, the results or the look of the page.
