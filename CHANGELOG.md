@@ -1,5 +1,19 @@
 # Changelog
 
+## Firewall Review 1.3.1 (2026-12-06)
+
+- Removed leftover code and unused styles that were not part of this tool. No change to the checks, the results or the look of the page.
+- The PDF report now points to the CSV export when a device has more findings than fit on the page.
+
+## Switch Review 1.0 (2026-12-05)
+
+- First version. Reviews switch configurations with 12 checks: idle timeout, password policy, login banner, Telnet and HTTP, password encryption, SNMP v1/v2c, default VLAN usage, configured VLAN count, NTP, timezone, syslog and log timestamps.
+- Cisco IOS and IOS-XE (`show running-config`, with or without `show version` before it), Arista EOS (`show running-config`) and Juniper Junos (`display set`, 7 of 12 checks). Other vendors are recognised and show N/A.
+- Each vendor is checked with its own commands, and settings missing from the file are judged by their platform default.
+- Shut-down ports, vty lines with `transport input none` and deactivated Junos statements are skipped. Statements in applied Junos groups count.
+- Community strings and passwords are never shown in the results.
+- Same look, report details, PDF report, CSV export and privacy model as Firewall Review.
+
 ## Firewall Review 1.3 (2026-12-04)
 
 - Removed the Unused rules (zero hits) check. Firewall Review now runs 13 checks.

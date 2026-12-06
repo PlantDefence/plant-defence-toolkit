@@ -1,0 +1,34 @@
+netadmin@SITE-T3-EX01> show configuration | display set
+set version 20.4R3-S4.8
+set groups GLOBAL system ntp server 10.70.0.10
+set groups GLOBAL system ntp server 10.70.0.11
+set groups UNUSED system syslog host 10.70.0.99 any any
+set apply-groups GLOBAL
+set system host-name SITE-T3-EX01
+set system root-authentication encrypted-password "$1$Xk2v$Qw8eR4tY6uI0oP2aS4dF6/"
+set system login announcement "Welcome to SITE-T3-EX01"
+set system login class OPS-30 idle-timeout 30
+set system login class OPS-30 permissions view
+set system login user ops uid 2001
+set system login user ops class operator
+set system login user ops authentication encrypted-password "$6$Hj3k$Lz5xC7vB9nM1qW3eR5tY7uI9oP1aS3dF5gH7jK9lZ1xC3vB5nM7qW9eR1tY3uI5oP7aS9dF1gH3jK5"
+set system login user view uid 2002
+set system login user view class OPS-30
+set system login user view authentication encrypted-password "$6$Qa1s$Dd3fG5hJ7kL9zX1cV3bN5mQ7wE9rT1yU3iO5pA7sD9fG1hJ3kL5zX7cV9bN1mQ3wE5rT7yU9iO1pA3"
+set system services ssh root-login deny
+set system services netconf ssh
+set system services web-management http interface vme.0
+set system syslog user * any emergency
+set system syslog host 10.70.0.50 any notice
+set system syslog file messages any notice
+deactivate system syslog host 10.70.0.50
+set chassis aggregated-devices ethernet device-count 2
+set interfaces ge-0/0/0 unit 0 family ethernet-switching interface-mode access
+set interfaces ge-0/0/0 unit 0 family ethernet-switching vlan members PROCESS
+set interfaces vme unit 0 family inet address 10.70.250.41/24
+set snmp community public authorization read-only
+set vlans PROCESS vlan-id 300
+set vlans default vlan-id 1
+
+{master:0}
+netadmin@SITE-T3-EX01>

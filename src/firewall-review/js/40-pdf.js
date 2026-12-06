@@ -331,6 +331,6 @@ function pdfDeviceFindings(y, dev) {
       y += 0.9;
     } else y += 1.1;
   });
-  if (failed.length > 14) y = pdfBullet(y, `+ ${failed.length - 14} further check(s). See the dashboard.`, { size: 8, color: 'faint' });
+  if (failed.length > 14) y = pdfBullet(y, `+ ${failed.length - 14} further check(s). See the CSV export.`, { size: 8, color: 'faint' });
   return y + 3;
 }

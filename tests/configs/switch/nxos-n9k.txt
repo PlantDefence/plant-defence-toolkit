@@ -1,0 +1,29 @@
+!Command: show running-config
+!Running configuration last done at: Tue Oct  7 09:14:22 2025
+!Time: Wed Oct  8 11:02:47 2025
+
+version 9.3(10) Bios:version 05.47
+hostname SITE-T4-N9K01
+vdc SITE-T4-N9K01 id 1
+  limit-resource vlan minimum 16 maximum 4094
+
+feature ssh
+feature interface-vlan
+feature lacp
+
+username admin password 5 $5$KLNJ$kd7Q2rV4nXp1zC8vB6mA3sD5fG7hJ9kL1qW3eR5tY7  role network-admin
+ip domain-lookup
+snmp-server community public group network-operator
+
+vlan 1,400
+vlan 400
+  name PROCESS
+
+interface Ethernet1/1
+  switchport access vlan 400
+
+interface mgmt0
+  vrf member management
+  ip address 10.90.250.11/24
+line console
+line vty

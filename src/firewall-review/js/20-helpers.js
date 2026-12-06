@@ -158,11 +158,6 @@ function switchTab(name) {
   document.getElementById('tab-' + name).classList.add('active');
   const navItem = document.querySelector(`.nav-item[data-tab="${name}"]`);
   if (navItem) navItem.classList.add('active');
-  if (name === 'scope' && typeof renderScope === 'function') renderScope();
-  if (name === 'audit' && typeof renderAuditLog === 'function') renderAuditLog();
-  if (name === 'config' && typeof renderControlMappings === 'function') renderControlMappings();
-  if (name === 'mgmt' && typeof renderMgmt === 'function') renderMgmt();
-  if (name === 'history' && typeof renderHistory === 'function') renderHistory();
   window.scrollTo(0, 0);
 }
 

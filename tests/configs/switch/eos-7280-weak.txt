@@ -1,0 +1,60 @@
+! Command: show running-config
+! device: SITE-T2-LEAF01 (DCS-7280SR3-48YC8, EOS-4.30.1F)
+!
+! boot system flash:/EOS-4.30.1F.swi
+!
+no aaa root
+!
+username admin privilege 15 role network-admin nopassword
+username ops privilege 1 role network-operator secret 5 $1$Hn4k$Jq8vW2xY4zA6bC8dE0fG1/
+!
+management api http-commands
+   protocol http
+   no shutdown
+!
+management telnet
+   no shutdown
+!
+hostname SITE-T2-LEAF01
+!
+snmp-server community public ro
+snmp-server community pr1vate-rw rw
+!
+spanning-tree mode mstp
+!
+vlan 200
+   name PROCESS
+!
+interface Ethernet1
+   description PLC-21
+   switchport access vlan 200
+!
+interface Ethernet2
+!
+interface Ethernet3
+   description SPARE
+!
+interface Ethernet4
+   no switchport
+   ip address 10.60.4.1/31
+!
+interface Ethernet5
+   channel-group 10 mode active
+!
+interface Ethernet6
+   channel-group 10 mode active
+!
+interface Port-Channel10
+   switchport mode trunk
+!
+interface Management1
+   ip address 10.60.250.31/24
+!
+ip routing
+!
+ip route 0.0.0.0/0 10.60.250.1
+!
+management ssh
+   idle-timeout 0
+!
+end

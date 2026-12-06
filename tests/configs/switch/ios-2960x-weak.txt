@@ -1,0 +1,92 @@
+SITE-T1-ACC02#show version
+Cisco IOS Software, C2960X Software (C2960X-UNIVERSALK9-M), Version 15.2(7)E8, RELEASE SOFTWARE (fc2)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2023 by Cisco Systems, Inc.
+
+SITE-T1-ACC02 uptime is 2 years, 11 weeks, 4 days, 1 hour, 9 minutes
+System image file is "flash:c2960x-universalk9-mz.152-7.E8.bin"
+
+cisco WS-C2960X-24TS-L (APM86XXX) processor (revision C0) with 524288K bytes of memory.
+Processor board ID FOC1932Z1XY
+Model number                    : WS-C2960X-24TS-L
+
+SITE-T1-ACC02#show running-config
+Building configuration...
+
+Current configuration : 4102 bytes
+!
+version 15.2
+no service pad
+service timestamps debug uptime
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname SITE-T1-ACC02
+!
+boot-start-marker
+boot-end-marker
+!
+enable secret 5 $1$k3Zq$Xy7vB2nM4cD6fG8hJ0kL1.
+!
+username admin privilege 15 password 7 0822455D0A16
+aaa new-model
+aaa local authentication attempts max-fail 3
+!
+aaa authentication login default local
+!
+security passwords min-length 6
+clock timezone CET 1 0
+system mtu routing 1500
+!
+spanning-tree mode rapid-pvst
+!
+interface FastEthernet0
+ no ip address
+ no ip route-cache
+!
+interface GigabitEthernet1/0/1
+ switchport access vlan 10
+ switchport mode access
+!
+interface GigabitEthernet1/0/2
+ switchport access vlan 20
+ switchport mode access
+!
+interface GigabitEthernet1/0/3
+ switchport mode access
+!
+interface GigabitEthernet1/0/4
+!
+interface GigabitEthernet1/0/5
+!
+interface GigabitEthernet1/0/6
+ shutdown
+!
+interface GigabitEthernet1/0/25
+ switchport mode trunk
+!
+interface Vlan1
+ ip address 10.50.1.10 255.255.255.0
+!
+ip default-gateway 10.50.1.1
+ip http server
+ip http secure-server
+!
+logging 192.0.2.50
+snmp-server community private RW
+!
+banner exec ^C
+Welcome to SITE-T1-ACC02
+^C
+!
+line con 0
+ exec-timeout 0 0
+line vty 0 4
+ password 7 0822455D0A16
+ transport input all
+line vty 5 15
+ transport input none
+!
+sntp server 10.50.0.10
+!
+end

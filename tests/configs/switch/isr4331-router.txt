@@ -1,0 +1,61 @@
+Building configuration...
+
+Current configuration : 2840 bytes
+!
+version 16.9
+service timestamps debug datetime msec localtime
+service timestamps log datetime msec localtime
+service password-encryption
+!
+hostname SITE-T1-RTR01
+!
+boot-start-marker
+boot-end-marker
+!
+vrf definition Mgmt-intf
+ !
+ address-family ipv4
+ exit-address-family
+!
+enable secret 9 $9$eF7gH9jK1lM3nP$qR5sT7uV9wX1yZ3aB5cD7eF9gH1jK3lM5nP7qR9sT1u
+!
+aaa new-model
+aaa authentication login default local
+!
+security passwords min-length 10
+!
+username netadmin privilege 15 secret 9 $9$gH9jK1lM3nP5qR$sT7uV9wX1yZ3aB5cD7eF9gH1jK3lM5nP7qR9sT1uV3w
+!
+interface GigabitEthernet0/0/0
+ description WAN
+ ip address 10.80.0.2 255.255.255.252
+ negotiation auto
+!
+interface GigabitEthernet0/0/1
+ description PLANT-LAN
+ ip address 10.80.10.1 255.255.255.0
+ negotiation auto
+!
+interface GigabitEthernet0
+ vrf forwarding Mgmt-intf
+ no ip address
+ shutdown
+!
+no ip http server
+no ip http secure-server
+ip ssh version 2
+!
+logging host 10.80.10.50
+!
+line con 0
+ exec-timeout 15 0
+ transport input none
+line aux 0
+ stopbits 1
+line vty 0 4
+ exec-timeout 15 0
+ transport input ssh
+!
+ntp server 10.80.10.10
+!
+end
