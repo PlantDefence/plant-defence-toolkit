@@ -1,5 +1,14 @@
 # Changelog
 
+## Bahrain Baseline Self-Assessment 1.0 (2026-12-07)
+
+- First version. Self-assessment of the OT environment of a site against the Baseline Cybersecurity Controls (NCSC-CP-D22-0001, January 2022) of the National Cyber Security Center of the Kingdom of Bahrain: 55 questions in 18 areas that follow the subdomains of the standard.
+- Covers 74 of the 81 controls. Left out, because they do not reach OT: 3.2.7, 3.4.2, 3.6.1 to 3.6.3, 5.2.3 and 5.2.4. The CNI Cybersecurity Controls and sector controls are not included, because no public copy was available.
+- 24 questions have a check question after Yes. Where a check asks about a date, the window is three months for vulnerability assessments (control 3.3.1) and 12 months elsewhere.
+- Scope on the Setup page: entity type (CNI entity or other entity) and CNI sector.
+- Source details (title, reference, publisher, version, date, link and last checked) on the Help page, under the page title, in the CSV export and in the PDF report.
+- Same scoring, PDF layout, saving and privacy model as the NIS2 Self-Assessment. It is also built into the Plant Defence website.
+
 ## NIS2 Self-Assessment 1.0 (2026-12-07)
 
 - First version. Self-assessment of the OT environment of a site against the NIS2 Directive: 45 questions in 15 areas, based on Articles 3, 20, 21, 23, 32 and 33.
@@ -7,7 +16,7 @@
 - Score per area and overall, gaps listed largest first with what to do, and an optional evidence reference for each question.
 - Report details and scope (entity type, Member State, sector) on the Setup page. PDF report with a cover, summary, gaps and actions, every answer by area, and the method and sources. CSV export.
 - Answers can be saved to a JSON file and opened again. Keeping them in the browser is optional and off by default.
-- Sources: the NIS2 Directive, with the Annex of Implementing Regulation (EU) 2024/2690 and IEC 62443 as guidance.
+- Sources: the NIS2 Directive, with the Annex of Implementing Regulation (EU) 2024/2690 and IEC 62443 as guidance. Their details (title, reference, publisher, version, date, link and last checked) are shown on the Help page, under the page title, in the CSV export and in the PDF report.
 - Same look, report details, PDF layout and privacy model as the other tools. It is also built into the Plant Defence website, with the same questions, checks, scoring and PDF report.
 
 ## GPO Review 1.0 (2026-12-06)

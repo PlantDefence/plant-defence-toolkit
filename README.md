@@ -10,14 +10,15 @@ Free OT security tools that run entirely on your own machine. Each tool is a sin
 | Switch Review | [`switch-review.html`](switch-review.html) | Reviews managed switch configurations for insecure management access, weak password settings, SNMP v1/v2c, VLAN 1 use, time synchronisation and logging. Exports CSV and a PDF report. |
 | GPO Review | [`gpo-review.html`](gpo-review.html) | Compares the password, account lockout and audit policy of Windows systems with a baseline you set in the tool. Exports CSV and a PDF report. |
 | NIS2 Self-Assessment | [`nis2-self-assessment.html`](nis2-self-assessment.html) | Self-assessment of the OT environment of a site against the NIS2 Directive: 45 questions in 15 areas, with check questions that test a Yes. Exports CSV and a PDF report. |
+| Bahrain Baseline Self-Assessment | [`bahrain-baseline-self-assessment.html`](bahrain-baseline-self-assessment.html) | Self-assessment of the OT environment of a site against the Baseline Cybersecurity Controls of the NCSC of the Kingdom of Bahrain: 55 questions in 18 areas, with check questions that test a Yes. Exports CSV and a PDF report. |
 
 ## Download and run offline
 
 These tools are meant to run on your own machine, not on a website. Configurations and policy reports contain sensitive information, so nothing here asks you to upload them anywhere.
 
-The NIS2 Self-Assessment is also built into the [Plant Defence website](https://plantdefence.net), with the same questions, checks, scoring and PDF report. The download is recommended: your answers describe your site's security gaps, and offline they never leave your machine.
+The NIS2 and Bahrain Baseline self-assessments are also built into the [Plant Defence website](https://plantdefence.net), with the same questions, checks, scoring and PDF report. The download is recommended: your answers describe your site's security gaps, and offline they never leave your machine.
 
-1. Each tool has its own releases. On the **Releases** page (on the right of this repository), open the newest release of the tool you need and download its HTML file (`firewall-review.html`, `switch-review.html`, `gpo-review.html` or `nis2-self-assessment.html`).
+1. Each tool has its own releases. On the **Releases** page (on the right of this repository), open the newest release of the tool you need and download its HTML file (`firewall-review.html`, `switch-review.html`, `gpo-review.html`, `nis2-self-assessment.html` or `bahrain-baseline-self-assessment.html`).
 2. Check that the file has not been altered. Compare its SHA-256 hash with the value in `SHA256SUMS.txt` from the same release, for example:
    - Windows PowerShell: `Get-FileHash .\switch-review.html -Algorithm SHA256`
    - Windows command prompt: `certutil -hashfile switch-review.html SHA256`
@@ -166,9 +167,13 @@ Open `gpo-review.html`, go to **Data Sources** and click **Load** on *Demo Repor
 
 ### Sources
 
-- Directive (EU) 2022/2555 (NIS2), the official text on EUR-Lex. Every question cites the article it comes from.
-- The Annex of Commission Implementing Regulation (EU) 2024/2690, as guidance only. Legally it applies to digital providers such as cloud, data centre and managed service providers, not to plants, but it describes the Article 21 measures in detail.
-- IEC 62443, as cross-references on how to meet a measure in an industrial environment.
+| Source | Reference and version | Publisher | Date | Last checked |
+|---|---|---|---|---|
+| [Directive (EU) 2022/2555 (NIS2 Directive)](https://eur-lex.europa.eu/eli/dir/2022/2555/oj), primary source | OJ L 333, 27.12.2022, pp. 80 to 152, as published, with the corrigendum of 22.12.2023 | European Parliament and Council of the European Union | 14 December 2022 | 7 December 2026 |
+| [Commission Implementing Regulation (EU) 2024/2690, Annex](https://eur-lex.europa.eu/eli/reg_impl/2024/2690/oj), guidance only | ELI reg_impl/2024/2690, as published | European Commission | 17 October 2024 | 7 December 2026 |
+| [IEC 62443 series](https://webstore.iec.ch/), cross-references | | International Electrotechnical Commission (IEC) | | |
+
+Every question cites the NIS2 article it comes from. The Implementing Regulation legally applies to digital providers such as cloud, data centre and managed service providers, not to plants, but it describes the Article 21 measures in detail. IEC 62443 is shown as guidance on how to meet a measure in an industrial environment. The tool shows the same source details on its Help page and in the PDF report.
 
 All sources are official EU texts and an international standard; no vendor or consultancy material is used. NIS2 applies through national law, which can add requirements or set different details.
 
@@ -180,23 +185,75 @@ Fill in the report details (organisation, site, reviewer, document classificatio
 
 Open `nis2-self-assessment.html`, go to **Setup** and click **Load** on *Example answers*: a made-up set of answers for a fictional site.
 
+## Bahrain Baseline Self-Assessment
+
+### What it covers
+
+55 questions on the Baseline Cybersecurity Controls of the National Cyber Security Center (NCSC) of the Kingdom of Bahrain, applied to the OT environment of a site, in 18 areas that follow the subdomains of the standard. Answer them for OT specifically: an IT policy that does not cover the plant does not count. The questions cover 74 of the 81 controls.
+
+| Area | Controls | Questions | Check questions |
+|---|---|---|---|
+| 1.1 Cybersecurity goals | 1.1.1 to 1.1.3 | 1 | 1 |
+| 1.2 Roles and responsibilities | 1.2.1 to 1.2.3 | 2 | 0 |
+| 1.3 Risk management | 1.3.1 to 1.3.5 | 4 | 2 |
+| 1.4 Policies, standards and procedures | 1.4.1 to 1.4.4 | 2 | 1 |
+| 1.5 Business continuity management | 1.5.1 to 1.5.5 | 3 | 1 |
+| 2.1 Cybersecurity training | 2.1.1 to 2.1.4 | 2 | 1 |
+| 2.2 Cybersecurity awareness | 2.2.1, 2.2.2 | 1 | 0 |
+| 3.1 Asset management | 3.1.1 to 3.1.5 | 5 | 1 |
+| 3.2 Access control | 3.2.1 to 3.2.6 | 4 | 2 |
+| 3.3 Vulnerability management and penetration testing | 3.3.1 to 3.3.5 | 4 | 2 |
+| 3.4 Encryption | 3.4.1 | 1 | 0 |
+| 3.5 Physical security | 3.5.1 to 3.5.3 | 3 | 1 |
+| 4.1 Log management | 4.1.1 to 4.1.4 | 4 | 1 |
+| 4.2 Incident management | 4.2.1 to 4.2.9 | 6 | 2 |
+| 5.1 Third-party cybersecurity | 5.1.1 to 5.1.3 | 3 | 2 |
+| 5.2 Cloud cybersecurity | 5.2.1, 5.2.2 | 1 | 0 |
+| 6 Cybersecurity for OT and IoT | 6.1 to 6.6 | 6 | 6 |
+| 7 Internal and external audit | 7.1 to 7.4 | 3 | 1 |
+
+Left out, because they do not reach OT: 3.2.7 (email filtering and DMARC), 3.4.2 (encryption key management), 3.6.1 to 3.6.3 (social media accounts), and 5.2.3 and 5.2.4 (encryption and logs of cloud storage).
+
+Not included: the NCSC CNI Cybersecurity Controls and the sector controls, because no public copy was available when the source was last checked.
+
+### Scoring
+
+Scoring works as in the NIS2 Self-Assessment, with 24 check questions. Where a check asks about a date, the window follows the control: three months for vulnerability assessments (control 3.3.1) and 12 months elsewhere, including the yearly penetration test (3.3.4) and internal audit (7.3).
+
+### Sources
+
+| Source | Reference and version | Publisher | Date | Last checked |
+|---|---|---|---|---|
+| [Baseline Cybersecurity Controls](https://www.ncsc.gov.bh/assets/images/baseline_cybersecurity_controls_v1_80828fdb7d.pdf), primary source | NCSC-CP-D22-0001, published as version 1; the cover reads Draft v 0.2 | National Cyber Security Center (NCSC), Ministry of Interior, Kingdom of Bahrain | January 2022 | 7 December 2026 |
+| [IEC 62443 series](https://webstore.iec.ch/), cross-references | | International Electrotechnical Commission (IEC) | | |
+
+The controls are mandatory for entities in the Critical National Infrastructure (CNI) sectors, and other entities are encouraged to follow them. Every question cites the control it comes from. The controls come from the Government of Bahrain and IEC 62443 is an international standard; no vendor or consultancy material is used. The tool shows the same source details on its Help page and in the PDF report.
+
+### Report and saving
+
+The same as the NIS2 Self-Assessment. The scope fields on the **Setup** page are the entity type (CNI entity or other entity) and the CNI sector.
+
+### Try it
+
+Open `bahrain-baseline-self-assessment.html`, go to **Setup** and click **Load** on *Example answers*: a made-up set of answers for a fictional site.
+
 ## Privacy
 
 - Files and answers are read and analysed inside your browser and are never transmitted.
 - Each page has a Content Security Policy that blocks all network connections (`connect-src 'none'`). You can confirm this in your browser's developer tools.
-- Only the day/night mode choice is stored in the browser, plus the baseline in GPO Review. The NIS2 Self-Assessment stores answers only when you switch on *Keep answers in this browser*.
+- Only the day/night mode choice is stored in the browser, plus the baseline in GPO Review. The self-assessments store answers only when you switch on *Keep answers in this browser*.
 
 ## Limitations
 
 These are static reviews of configuration text. They do not test reachability, routing, NAT, the traffic that actually flows or the devices connected to a port. Results support, but do not replace, review by an engineer who knows the site and its zone and conduit model.
 
-The NIS2 Self-Assessment is based on the answers given. It is not an audit, a certification or legal advice, and it does not decide whether NIS2 applies to you or whether you comply.
+The self-assessments are based on the answers given. They are not an audit, a certification or legal advice, and they do not decide whether NIS2 or the Bahrain controls apply to you or whether you comply. They do not represent approval by any regulator.
 
 Provided as-is, without warranty.
 
 ## Building from source
 
-`firewall-review.html`, `switch-review.html`, `gpo-review.html` and `nis2-self-assessment.html` in the repository root are generated. To change a tool, edit its files under `src/<tool>/` and rebuild all tools, or one:
+`firewall-review.html`, `switch-review.html`, `gpo-review.html`, `nis2-self-assessment.html` and `bahrain-baseline-self-assessment.html` in the repository root are generated. To change a tool, edit its files under `src/<tool>/` and rebuild all tools, or one:
 
 ```
 python3 build.py
@@ -210,11 +267,11 @@ To check the analysis after a change (needs Python Playwright):
 - `python3 tests/test_checks.py` runs the firewall samples in `tests/configs/` (FortiGate full and compact, Cisco ASA, Cisco IOS-XE and PAN-OS) and compares every check with `tests/configs/expected.json`.
 - `python3 tests/test_switch_checks.py` runs the switch samples in `tests/configs/switch/` (Cisco IOS-XE and IOS, a Cisco router, Arista EOS, Junos in both formats, NX-OS and Aruba) and compares every check with `tests/configs/switch/expected.json`.
 - `python3 tests/test_gpo_checks.py` runs the Group Policy samples in `tests/configs/gpo/` (gpresult reports in UTF-16 and UTF-8, with basic and advanced audit policy, without administrator rights and in German; GPMC reports that are linked, not linked and disabled; an unrelated page) and compares every setting with `tests/configs/gpo/expected.json`, also after baseline changes.
-- `python3 tests/test_nis2_scoring.py` checks the NIS2 question bank (45 questions, 20 checks, 15 areas), the scoring rules, the example answers and the filter that is applied to a saved answers file.
+- `python3 tests/test_self_assessments.py` checks both question banks (NIS2: 45 questions, 20 checks, 15 areas; Bahrain Baseline: 55 questions, 24 checks, 18 areas), their sources, the scoring rules, the example answers and the filter that is applied to a saved answers file.
 
 ## Questions and ideas
 
-A result that looks wrong, a firewall, switch or report you would like supported, a NIS2 question that reads unclearly, or an idea for a new check? Get in touch through the Plant Defence website: [plantdefence.net](https://plantdefence.net). Please don't send configuration files. Describe the problem, or share a short excerpt with addresses and names removed.
+A result that looks wrong, a firewall, switch or report you would like supported, a self-assessment question that reads unclearly, or an idea for a new check? Get in touch through the Plant Defence website: [plantdefence.net](https://plantdefence.net). Please don't send configuration files. Describe the problem, or share a short excerpt with addresses and names removed.
 
 ## Changes
 
