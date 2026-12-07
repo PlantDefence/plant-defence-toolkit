@@ -8,7 +8,7 @@
 - Report details and scope (entity type, Member State, sector) on the Setup page. PDF report with a cover, summary, gaps and actions, every answer by area, and the method and sources. CSV export.
 - Answers can be saved to a JSON file and opened again. Keeping them in the browser is optional and off by default.
 - Sources: the NIS2 Directive, with the Annex of Implementing Regulation (EU) 2024/2690 and IEC 62443 as guidance.
-- Same look, report details, PDF layout and privacy model as the other tools. The same file is also available on the Plant Defence website.
+- Same look, report details, PDF layout and privacy model as the other tools. It is also built into the Plant Defence website, with the same questions, checks, scoring and PDF report.
 
 ## GPO Review 1.0 (2026-12-06)
 

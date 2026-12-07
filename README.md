@@ -15,7 +15,7 @@ Free OT security tools that run entirely on your own machine. Each tool is a sin
 
 These tools are meant to run on your own machine, not on a website. Configurations and policy reports contain sensitive information, so nothing here asks you to upload them anywhere.
 
-The NIS2 Self-Assessment can also be opened on the [Plant Defence website](https://plantdefence.net). It is the same file and version, but the download is recommended: your answers describe your site's security gaps, and offline they never leave your machine.
+The NIS2 Self-Assessment is also built into the [Plant Defence website](https://plantdefence.net), with the same questions, checks, scoring and PDF report. The download is recommended: your answers describe your site's security gaps, and offline they never leave your machine.
 
 1. Each tool has its own releases. On the **Releases** page (on the right of this repository), open the newest release of the tool you need and download its HTML file (`firewall-review.html`, `switch-review.html`, `gpo-review.html` or `nis2-self-assessment.html`).
 2. Check that the file has not been altered. Compare its SHA-256 hash with the value in `SHA256SUMS.txt` from the same release, for example:
