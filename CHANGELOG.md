@@ -1,5 +1,15 @@
 # Changelog
 
+## NIS2 Self-Assessment 1.0 (2026-12-07)
+
+- First version. Self-assessment of the OT environment of a site against the NIS2 Directive: 45 questions in 15 areas, based on Articles 3, 20, 21, 23, 32 and 33.
+- 20 questions have a check question after Yes, such as the date of the last restore test. When the check does not confirm the Yes, it counts as Partly and is shown as Not evidenced.
+- Score per area and overall, gaps listed largest first with what to do, and an optional evidence reference for each question.
+- Report details and scope (entity type, Member State, sector) on the Setup page. PDF report with a cover, summary, gaps and actions, every answer by area, and the method and sources. CSV export.
+- Answers can be saved to a JSON file and opened again. Keeping them in the browser is optional and off by default.
+- Sources: the NIS2 Directive, with the Annex of Implementing Regulation (EU) 2024/2690 and IEC 62443 as guidance.
+- Same look, report details, PDF layout and privacy model as the other tools. The same file is also available on the Plant Defence website.
+
 ## GPO Review 1.0 (2026-12-06)
 
 - First version. Compares the password, account lockout and audit policy of Windows systems with a baseline: 16 settings, from minimum password length to audit privilege use.

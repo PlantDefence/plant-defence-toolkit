@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Plant Defence Toolkit: NIS2 Self-Assessment. Free, offline self-assessment of an OT environment against the NIS2 Directive, with a PDF report.">
+<title>NIS2 Self-Assessment · Plant Defence Toolkit</title>
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADzElEQVR4AbxVeUhUQRj/vedRUtqWrVpmdlAqQZlUdu5W0CGVdN+HFnRaIGyHJlRslylkIZRQbaVWdlmB6R9FFJ1EdFraRboVWrllJpWr+5qZVNydfes+1B3mmzfv+37f9/vxZt6MiPqm7q+NUodqHqlDtN/9QrVSWxitzTgIVz0tqAA3dah2NwQpT4AQIQhQoY0arU05KJc6RKMnNG5i1xCtRgASBNKIwyWdUBFKJPr2Gz1OFCBtdgmrDQkRIZKmE8kk3CbmslfKTfeAv8sYeSJ/KoB3y3iCAgMwcli4Q6MYmXS7bkUC5s+YjNwTaQ6NYuwyyTgVCZCp0SK3IgEp6cfhHzaWmTY6tpFYMy2G+WiMYhoDTkwUCXCinmIIJyBe2xVDg7wUF2ouYfiQgdAnxHEwTkAPlQcy5vXArikB6OTFhbkCzTk6q3yQnpyIy5kH0atndw4uyxAV5o3c5cGIHuBDkiRiyvuSuVNxvyAbc6InyibLCqAZKi93bI/yh2FBEPr4elCXU9a/bzDycw4hdYcOqk7eDnMcCmjIHBTohTNLg7FB44v27vQeaYhYP9t5emLbpjW4ecWAiIFhLPjw8Qs8ePSczS0W/ks6JYBmu7sJiBnWBRfJsozp04G6rGzsqKG4V5CFtbHzQC4ZmH5UIj5pH6YujIPxcxnDiiIv3mkBrAIZAnw8cGBmd+giRdRVm4gH2Jm4HjlHUhDYzQ+SJCH7fB4iJy7CqQtXWdzRwAmQwH8mewXC/QQcS05CzqUCjBke0QgpevsB+w9n4mfVr0Zfw8SpJRAgNOBln6/K/mBxdimSzr3EhoS9GD99BZ4Vvmb4sH69cefqSejWLYOnh/XGbfESVP2pw95rX7A4y4ii8hpGSIeXr99jwuyV2KJPQ9WvatDNuDEuFnfyMzE6cjCFyBq3BHLI/FdVmGkowdknlbKLZDh1CSOiliA37zor05Nc3xeO78ekcSPZu1NLwJBNBuP3GqzK+YiteWWoqK5rErE//frNhNU6PWbFxKP00//d793x/1+jaAn+1lqQcbcCcwyleGj8DaXt9oPHGEW+RlpGFszmWtl0u0vw9NNvRpxx14QaO4eHbDWbQI3ZjD1pR0Cvbnog2YTZKyfg2H0TYk8b8bHSzACtMbz7YGQHUmr6Ca4cJ6Cw/C8BNf8rEpDi/rSwmMuhAso5r+sc5SI5Op+4js+aiXKLFosllUws1qG2f6OcEoRkseLN7WuELoWYS7sgQP+t+OYNugfwtfjWltpaywCi6ihRUUKs1bpNoRLKQbm+FN3aTmP/AAAA//+8U1PzAAAABklEQVQDAGc0VxjVZ7pdAAAAAElFTkSuQmCC">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 64 64&quot; role=&quot;img&quot; aria-label=&quot;Plant Defence icon&quot;><title>Plant Defence icon</title><rect width=&quot;64&quot; height=&quot;64&quot; rx=&quot;10&quot; fill=&quot;#16283f&quot;/><g transform=&quot;translate(3.2 4) scale(0.9)&quot;><path d=&quot;M29.4 13H34.6V36H29.4Z M22 10.4H42V15.6H22Z&quot; fill=&quot;#ffffff&quot;/><path d=&quot;M6 20L32 36L6 52Z&quot; fill=&quot;#e49c64&quot;/><path d=&quot;M58 20L58 52L32 36Z M52.8 29.31L41.92 36L52.8 42.69Z&quot; fill=&quot;#ffffff&quot; fill-rule=&quot;evenodd&quot;/></g></svg>">
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+
+<div class="app">
+  <nav class="sidebar">
+    <div class="brand" style="flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding-top:6px;padding-bottom:6px">
+      <svg style="height:32px;width:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="4 8 303.28 48" role="img" aria-label="Plant Defence"><title>Plant Defence</title><g><path d="M30 13H34V36H30Z M22 11H42V15H22Z" fill="#ffffff"/><path d="M6 20L32 36L6 52Z" fill="#e49c64"/><path d="M58 20L58 52L32 36Z M54 27.16L39.63 36L54 44.84Z" fill="#ffffff" fill-rule="evenodd"/></g><path d="M94.84 31.04Q94.84 35.68 92.08 38.02Q89.32 40.36 84.48 40.36H82.24V49.84H76.48V22.16H84Q89.24 22.16 92.04 24.4Q94.84 26.64 94.84 31.04ZM88.92 31.08Q88.92 28.64 87.72 27.48Q86.52 26.32 84.04 26.32H82.24V36.12H84.08Q86.52 36.12 87.72 34.96Q88.92 33.8 88.92 31.08Z M97.32 45.04V20.2L102.88 19.6V44.8Q102.88 46.04 103.92 46.04Q104.36 46.04 104.84 45.88L105.92 49.72Q104.52 50.48 102.56 50.48Q100.12 50.48 98.72 49.04Q97.32 47.6 97.32 45.04Z M124.52 46.72 123.36 50.4Q121.6 50.2 120.5 49.52Q119.4 48.84 118.8 47.4Q116.84 50.48 113.08 50.48Q110.24 50.48 108.54 48.66Q106.84 46.84 106.84 43.92Q106.84 40.48 109.16 38.64Q111.48 36.8 115.84 36.8H117.72V35.6Q117.72 33.64 116.98 32.86Q116.24 32.08 114.52 32.08Q112.44 32.08 109.44 33.2L108.2 29.56Q109.96 28.8 111.86 28.4Q113.76 28 115.44 28Q119.4 28 121.3 29.84Q123.2 31.68 123.2 35.32V44.24Q123.2 45.36 123.5 45.88Q123.8 46.4 124.52 46.72ZM117.72 44.16V39.96H116.4Q114.36 39.96 113.36 40.82Q112.36 41.68 112.36 43.44Q112.36 44.92 112.96 45.7Q113.56 46.48 114.68 46.48Q116.64 46.48 117.72 44.16Z M144.4 34.2V49.84H138.84V34.96Q138.84 33.48 138.38 32.84Q137.92 32.2 137.04 32.2Q135.24 32.2 133.56 35.12V49.84H128V28.64H132.84L133.24 31.32Q134.44 29.68 135.82 28.84Q137.2 28 139.04 28Q141.56 28 142.98 29.66Q144.4 31.32 144.4 34.2Z M160.8 48.84Q159.76 49.64 158.4 50.06Q157.04 50.48 155.68 50.48Q152.6 50.48 151.02 48.72Q149.44 46.96 149.44 43.8V32.6H146.72V28.64H149.44V24L155 23.32V28.64H159.4L158.84 32.6H155V43.76Q155 46.04 156.8 46.04Q157.76 46.04 158.92 45.4Z M191.36 35.88Q191.36 49.84 179 49.84H171.56V22.16H178.44Q182.24 22.16 185.06 23.24Q187.88 24.32 189.62 27.36Q191.36 30.4 191.36 35.88ZM177.32 26.4V45.6H179.32Q182.28 45.6 183.84 43.5Q185.4 41.4 185.4 35.88Q185.4 32.04 184.62 29.96Q183.84 27.88 182.52 27.14Q181.2 26.4 179.28 26.4Z M211.64 40.92H199.72Q199.96 43.92 201.04 45.12Q202.12 46.32 204.04 46.32Q205.32 46.32 206.42 45.9Q207.52 45.48 208.76 44.52L211.04 47.64Q207.8 50.48 203.64 50.48Q199 50.48 196.56 47.54Q194.12 44.6 194.12 39.36Q194.12 34.24 196.46 31.12Q198.8 28 203.04 28Q207.16 28 209.46 30.78Q211.76 33.56 211.76 38.76Q211.76 40 211.64 40.92ZM206.32 37.16Q206.32 34.48 205.56 33.14Q204.8 31.8 203.12 31.8Q201.56 31.8 200.72 33.08Q199.88 34.36 199.72 37.44H206.32Z M221.56 26.32V28.64H226L225.4 32.6H221.56V49.84H216V32.6H213.12V28.64H216V26.36Q216 23.32 217.88 21.46Q219.76 19.6 223.24 19.6Q225.88 19.6 228.44 20.84L226.92 24.48Q225.44 23.76 223.92 23.76Q222.68 23.76 222.12 24.36Q221.56 24.96 221.56 26.32Z M244.32 40.92H232.4Q232.64 43.92 233.72 45.12Q234.8 46.32 236.72 46.32Q238 46.32 239.1 45.9Q240.2 45.48 241.44 44.52L243.72 47.64Q240.48 50.48 236.32 50.48Q231.68 50.48 229.24 47.54Q226.8 44.6 226.8 39.36Q226.8 34.24 229.14 31.12Q231.48 28 235.72 28Q239.84 28 242.14 30.78Q244.44 33.56 244.44 38.76Q244.44 40 244.32 40.92ZM239 37.16Q239 34.48 238.24 33.14Q237.48 31.8 235.8 31.8Q234.24 31.8 233.4 33.08Q232.56 34.36 232.4 37.44H239Z M264.36 34.2V49.84H258.8V34.96Q258.8 33.48 258.34 32.84Q257.88 32.2 257 32.2Q255.2 32.2 253.52 35.12V49.84H247.96V28.64H252.8L253.2 31.32Q254.4 29.68 255.78 28.84Q257.16 28 259 28Q261.52 28 262.94 29.66Q264.36 31.32 264.36 34.2Z M283.72 30.52 281.32 33.72Q279.48 32.32 277.68 32.32Q275.72 32.32 274.74 33.94Q273.76 35.56 273.76 39.36Q273.76 43.04 274.76 44.54Q275.76 46.04 277.64 46.04Q278.6 46.04 279.42 45.72Q280.24 45.4 281.28 44.68L283.72 48Q280.92 50.48 277.36 50.48Q272.92 50.48 270.42 47.6Q267.92 44.72 267.92 39.4Q267.92 35.96 269.06 33.38Q270.2 30.8 272.32 29.4Q274.44 28 277.28 28Q279.2 28 280.76 28.62Q282.32 29.24 283.72 30.52Z M302 40.92H290.08Q290.32 43.92 291.4 45.12Q292.48 46.32 294.4 46.32Q295.68 46.32 296.78 45.9Q297.88 45.48 299.12 44.52L301.4 47.64Q298.16 50.48 294 50.48Q289.36 50.48 286.92 47.54Q284.48 44.6 284.48 39.36Q284.48 34.24 286.82 31.12Q289.16 28 293.4 28Q297.52 28 299.82 30.78Q302.12 33.56 302.12 38.76Q302.12 40 302 40.92ZM296.68 37.16Q296.68 34.48 295.92 33.14Q295.16 31.8 293.48 31.8Q291.92 31.8 291.08 33.08Q290.24 34.36 290.08 37.44H296.68Z" fill="#ffffff"/></svg>
+      <div style="margin-left:48px;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:2.2px;color:#e49c64;text-transform:uppercase">Toolkit</div>
+    </div>
+    <div class="nav-scroll">
+    <div class="nav-section" data-group="checks" onclick="toggleNavGroup(this)"><span>Assessment</span><span class="nav-chevron"></span></div>
+    <div class="nav-item active" data-tab="assess">
+      <svg class="ico c-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      Self-Assessment <span class="count" id="cnt-answered">0</span>
+    </div>
+    <div class="nav-item" data-tab="results">
+      <svg class="ico c-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Results
+    </div>
+    <div class="nav-section" data-group="tools" onclick="toggleNavGroup(this)"><span>Tools</span><span class="nav-chevron"></span></div>
+    <div class="nav-item" data-tab="setup">
+      <svg class="ico c-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+      Setup
+    </div>
+    </div>
+  </nav>
+
+  <header class="topbar">
+    <div class="topbar-feedback" data-pd-site hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span class="tf-q">Questions or ideas for improvement?</span>
+      <a class="pd-site-link" target="_blank" rel="noopener noreferrer"></a>
+    </div>
+    <div class="topbar-meta">
+      <div class="save-cluster">
+        <button class="help-btn" onclick="openHelp()" title="Help &amp; Guide" aria-label="Help and guide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </button>
+        <button class="save-btn" onclick="generateNis2Pdf()" title="Generate the NIS2 self-assessment PDF report" aria-label="Export PDF report">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
+          <span>Export PDF</span>
+        </button>
+      </div>
+      <div id="theme-toggle" class="theme-toggle" role="group" aria-label="Theme">
+        <button class="seg" data-mode="light" onclick="setTheme('light')" aria-label="Day mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M19.07 4.93l-1.41 1.41M6.34 17.66l-1.41 1.41"/></svg>
+          <span>DAYMODE</span>
+        </button>
+        <button class="seg" data-mode="dark" onclick="setTheme('dark')" aria-label="Night mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>NIGHTMODE</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="tab" id="tab-setup">
+      <div class="page-title"><h1>Setup</h1></div>
+      <p class="page-sub">Report details, the scope of the assessment, and your saved answers. Everything stays in your browser, and no data leaves this machine.</p>
+
+      <div class="panel" style="margin-bottom:18px">
+        <div class="panel-body" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+          <div style="flex:1;min-width:260px">
+            <div style="font-weight:600;font-size:13px;color:var(--text);margin-bottom:3px">Report details</div>
+            <div style="font-size:12px;color:var(--text-muted)">Shown on the cover and in the header of the PDF report.</div>
+          </div>
+        </div>
+        <div class="panel-body" style="border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--text-muted)">Organisation
+            <input class="filter" id="rpt-org" placeholder="e.g. Plant operator" style="min-width:190px;font-family:var(--sans)" oninput="setDetail('org',this.value)">
+          </label>
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--text-muted)">Site / station
+            <input class="filter" id="rpt-site" placeholder="e.g. Site A" style="min-width:190px;font-family:var(--sans)" oninput="setDetail('site',this.value)">
+          </label>
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--text-muted)">Reviewer
+            <input class="filter" id="rpt-reviewer" placeholder="Name" style="min-width:190px;font-family:var(--sans)" oninput="setDetail('reviewer',this.value)">
+          </label>
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--text-muted)">Document classification
+            <input class="filter" id="rpt-class" placeholder="CONFIDENTIAL" style="min-width:190px;font-family:var(--sans)" oninput="setDetail('classification',this.value)">
+          </label>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:18px">
+        <div class="panel-body">
+          <div style="font-weight:600;font-size:13px;color:var(--text);margin-bottom:3px">Scope</div>
+          <div style="font-size:12px;color:var(--text-muted)">Optional. Shown on the cover of the report. Answer the questions for the OT environment of the site above.</div>
+        </div>
+        <div class="panel-body" style="border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--text-muted)">Entity type under NIS2
+            <select class="filter" id="sc-type" style="min-width:190px;font-family:var(--sans)" onchange="setScope('entityType',this.value)">
+              <option value="">Not confirmed yet</option>
+              <option value="Essential entity">Essential entity</option>
+              <option value="Important entity">Important entity</option>
+            </select>
+          </label>
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--text-muted)">Member State
+            <select class="filter" id="sc-ms" style="min-width:190px;font-family:var(--sans)" onchange="setScope('memberState',this.value)"><option value="">Not selected</option></select>
+          </label>
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--text-muted)">Sector
+            <input class="filter" id="sc-sector" list="sector-list" placeholder="e.g. Energy" style="min-width:190px;font-family:var(--sans)" oninput="setScope('sector',this.value)">
+            <datalist id="sector-list"></datalist>
+          </label>
+        </div>
+      </div>
+
+      <div class="src-list">
+        <div class="src-row" data-zone="save">
+          <span class="src-dot"></span>
+          <span class="src-name">Save answers</span>
+          <span class="src-mid"><span class="src-expect">Download a file with your answers, evidence references and report details, to continue later or on another computer</span><span class="src-loaded" id="info-save"></span></span>
+          <span class="src-act"><button class="btn primary" onclick="saveAnswersFile()">Save</button></span>
+        </div>
+        <div class="src-row" data-zone="open">
+          <span class="src-dot"></span>
+          <span class="src-name">Open saved answers</span>
+          <span class="src-mid"><span class="src-expect">A .json file saved by this module. It replaces the current answers</span><span class="src-loaded" id="info-open"></span></span>
+          <span class="src-act">
+            <button class="btn primary" onclick="document.getElementById('inp-answers').click()">Choose</button>
+          </span>
+          <input type="file" id="inp-answers" accept=".json" style="display:none" onchange="openAnswersFile(this.files); this.value='';">
+        </div>
+        <div class="src-row" data-zone="keep">
+          <span class="src-dot"></span>
+          <span class="src-name">Keep answers in this browser</span>
+          <span class="src-mid"><span class="src-expect">Off by default. When on, answers and report details are kept in this browser until you clear them</span><span class="src-loaded" id="info-keep"></span></span>
+          <span class="src-act"><label class="opt-row"><input type="checkbox" id="keep-local" onchange="setKeepLocal(this.checked)"> Keep</label></span>
+        </div>
+        <div class="src-row" data-zone="demo">
+          <span class="src-dot"></span>
+          <span class="src-name">Example answers</span>
+          <span class="src-mid"><span class="src-expect">A made-up set of answers for a fictional site, to try the scoring and the report. It replaces the current answers</span><span class="src-loaded" id="info-demo"></span></span>
+          <span class="src-act"><button class="btn primary" onclick="loadExampleAnswers()">Load</button></span>
+        </div>
+        <div class="src-row" data-zone="clear">
+          <span class="src-dot"></span>
+          <span class="src-name">Clear all answers</span>
+          <span class="src-mid"><span class="src-expect">Removes every answer, check and evidence reference. Report details and scope stay</span><span class="src-loaded" id="info-clear"></span></span>
+          <span class="src-act"><button class="btn" onclick="clearAnswers()">Clear</button></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab active" id="tab-assess">
+      <div class="page-title"><h1>NIS2 Self-Assessment</h1></div>
+      <p class="page-sub">45 questions on the NIS2 duties that reach the OT environment of a site, in 15 areas. Answer for OT specifically: an IT policy that does not cover the plant does not count. Some answers of Yes are followed by a check question, and the score only counts a Yes in full when the check confirms it.</p>
+
+      <div class="panel" style="margin-bottom:18px">
+        <div class="panel-body">
+          <div style="font-weight:600;font-size:13px;color:var(--text)">How the scoring works</div>
+          <div class="how-grid">
+            <div class="how-card"><strong>Yes</strong>Counts 100%. When a check question follows, it counts in full only if the check confirms it.</div>
+            <div class="how-card"><strong>Yes, not evidenced</strong>The check did not confirm the Yes, so it counts as Partly. Answer the check to remove this.</div>
+            <div class="how-card"><strong>Partly</strong>Counts 50%. No check question, because a Partly already shows a gap.</div>
+            <div class="how-card"><strong>No and N/A</strong>No counts 0%. N/A is left out of the score, and the report lists it so a reviewer can see it.</div>
+          </div>
+          <div class="setup-hint"><span>Each area scores the average of its answered questions. The overall score is the average of the areas.</span><span style="margin-left:auto">Report details for the PDF: <strong id="setup-sum">not filled in</strong></span><button class="btn sm" onclick="switchTab('setup')">Open Setup</button></div>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="kpis-assess"></div>
+
+      <div class="filter-bar">
+        <div class="search-box"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="5"/><path d="M11 11l3 3"/></svg><input id="q-search" placeholder="Filter questions…" oninput="applyQuestionFilter()"></div>
+        <select class="filter" id="q-area" onchange="applyQuestionFilter()"><option value="">All areas</option></select>
+        <select class="filter" id="q-show" onchange="applyQuestionFilter()">
+          <option value="">All questions</option>
+          <option value="open">Not answered yet</option>
+          <option value="gaps">Gaps only</option>
+          <option value="unverified">Not evidenced only</option>
+        </select>
+        <button class="btn sm" onclick="setAllAreas(false)" style="margin-left:auto">Expand all</button>
+        <button class="btn sm" onclick="setAllAreas(true)">Collapse all</button>
+      </div>
+
+      <div id="areas"></div>
+    </section>
+
+    <section class="tab" id="tab-results">
+      <div class="page-title"><h1>Results</h1></div>
+      <p class="page-sub">The score per area and the gaps, largest first. These are also in the PDF report from Export PDF in the top bar.</p>
+      <div class="kpi-grid" id="kpis-results"></div>
+      <div class="panel" style="margin-bottom:18px">
+        <div class="panel-head"><h3>Score by area</h3></div>
+        <div class="panel-body flush"><div class="table-scroll" style="max-height:none"><table class="data" id="area-table">
+          <thead><tr><th>Area</th><th>NIS2</th><th>Answered</th><th>Score</th><th>Status</th></tr></thead>
+          <tbody id="area-tbody"></tbody>
+        </table></div></div>
+      </div>
+      <div class="filter-bar">
+        <div style="font-size:13px;color:var(--text-muted)"><strong style="color:var(--text)">Gaps</strong>, largest first: No, then Yes not evidenced, then Partly. Key measures come first within each group.</div>
+        <button class="btn sm" onclick="exportAnswersCsv()" style="margin-left:auto">Export CSV</button>
+      </div>
+      <div class="panel"><div class="panel-body flush"><div class="table-scroll" style="max-height:none"><table class="data" id="gap-table">
+        <thead><tr><th>No.</th><th>Question</th><th>Result</th><th>What to do</th></tr></thead>
+        <tbody id="gap-tbody"></tbody>
+      </table></div></div></div>
+    </section>
+
+    <div class="help-overlay" id="help-overlay" onclick="if(event.target===this)closeHelp()">
+     <div class="help-panel">
+      <div class="help-panel-head">
+        <h1>Help &amp; Guide</h1>
+        <button class="help-close" onclick="closeHelp()" aria-label="Close help">✕</button>
+      </div>
+      <div class="help-panel-body">
+      <p class="page-sub">How this module works, how it scores, where the questions come from, and how your answers are handled. Everything runs locally in your browser, and nothing leaves your machine.</p>
+
+      <div class="help-wrap">
+        <div class="help-toc">
+          <a href="#h-start">Getting started</a>
+          <a href="#h-questions">The questions</a>
+          <a href="#h-scoring">Scoring</a>
+          <a href="#h-sources">Sources</a>
+          <a href="#h-export">Saving and exports</a>
+          <a href="#h-privacy">Privacy</a>
+          <a href="#h-feedback" data-pd-site hidden>Questions &amp; ideas</a>
+          <a href="#h-about">About</a>
+        </div>
+
+        <div class="panel" id="h-start" style="margin-bottom:16px"><div class="panel-body">
+          <div class="help-section">
+            <h3><svg class="help-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>Getting started</h3>
+            <div class="help-body">
+              <p>This module is a self-assessment of the OT environment of one site against the NIS2 Directive. It runs as a single file on your own machine.</p>
+              <p>Fill in the report details on the Setup page, then answer the questions on the Self-Assessment page. Work through them with operations, engineering and IT security together, and answer for OT specifically. Results shows the score per area and the gaps, and Export PDF in the top bar creates the report.</p>
+              <p>Answers are kept in memory while the page is open. Save them to a file on the Setup page, or switch on Keep answers in this browser, so a refresh does not lose your work.</p>
+            </div>
+          </div>
+        </div></div>
+
+        <div class="panel" id="h-questions" style="margin-bottom:16px"><div class="panel-body">
+          <div class="help-section">
+            <h3><svg class="help-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>The questions</h3>
+            <p class="help-lead">45 questions in 15 areas, covering Articles 3, 20, 21, 23, 32 and 33 of NIS2. 20 of them have a check question that appears after Yes and asks for something concrete, such as the date of the last test.</p>
+            <div class="help-body">
+              <table class="help-table">
+                <thead><tr><th>Area</th><th>NIS2</th><th>Questions</th><th>Checks</th></tr></thead>
+                <tbody id="help-areas"></tbody>
+              </table>
+              <div class="help-note">Key measures are marked on the questions. They are the measures that most often decide how an OT incident ends, such as backups that can be restored, multi-factor authentication for remote access and an asset inventory. Within each group of gaps, key measures are listed first.</div>
+            </div>
+          </div>
+        </div></div>
+
+        <div class="panel" id="h-scoring" style="margin-bottom:16px"><div class="panel-body">
+          <div class="help-section">
+            <h3><svg class="help-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Scoring</h3>
+            <div class="help-body">
+              <table class="help-table">
+                <thead><tr><th>Answer</th><th>Check</th><th>Counts as</th><th>Shown as</th></tr></thead>
+                <tbody>
+                  <tr><td>Yes</td><td>Confirms it, or no check question</td><td>100%</td><td><span class="pill ok">Verified</span> or <span class="pill ok">Yes</span></td></tr>
+                  <tr><td>Yes</td><td>Does not confirm it, or not answered</td><td>50%</td><td><span class="pill warn">Not evidenced</span></td></tr>
+                  <tr><td>Partly</td><td>Not asked</td><td>50%</td><td><span class="pill warn">Partly</span></td></tr>
+                  <tr><td>No</td><td>Not asked</td><td>0%</td><td><span class="pill crit">Gap</span></td></tr>
+                  <tr><td>N/A</td><td>Not asked</td><td>Left out</td><td><span class="pill muted">Not applicable</span></td></tr>
+                </tbody>
+              </table>
+              <p>A check that does not confirm a Yes never turns it into No: the measure exists, but nobody has shown that it works. Where a check asks about a date, the window is 12 months.</p>
+              <p>Each area scores the average of its answered questions, leaving out N/A. The overall score is the average of the areas that have at least one scored answer. Areas score 80% or more as Largely in place, 50% to 79% as Partly in place, and below 50% as Major gaps.</p>
+            </div>
+          </div>
+        </div></div>
+
+        <div class="panel" id="h-sources" style="margin-bottom:16px"><div class="panel-body">
+          <div class="help-section">
+            <h3><svg class="help-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Sources</h3>
+            <div class="help-body">
+              <p><strong>NIS2 Directive.</strong> Directive (EU) 2022/2555, the official text on EUR-Lex. Every question cites the article it comes from.</p>
+              <p><strong>Guidance only: Regulation 2024/2690.</strong> Where the directive is broad, the help text points to the Annex of Commission Implementing Regulation (EU) 2024/2690, which describes the Article 21 measures in detail. Legally it applies to digital providers such as cloud, data centre and managed service providers, not to plants, so it is used as guidance.</p>
+              <p><strong>Cross-references: IEC 62443.</strong> The international standard series for industrial automation and control system security, shown as guidance on how to meet a measure in OT.</p>
+              <div class="help-note">All sources are official EU texts and an international standard. No vendor or consultancy material is used. NIS2 reaches you through your national law, which can add requirements or set different details, so check the law and guidance of your own Member State as well.</div>
+            </div>
+          </div>
+        </div></div>
+
+        <div class="panel" id="h-export" style="margin-bottom:16px"><div class="panel-body">
+          <div class="help-section">
+            <h3><svg class="help-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Saving and exports</h3>
+            <div class="help-body">
+              <p><strong>Save answers</strong> on the Setup page downloads a JSON file with every answer, check, evidence reference, the report details and the scope. <strong>Open saved answers</strong> loads it again on any computer.</p>
+              <p><strong>Export CSV</strong> on the Results page downloads all 45 questions with the answer, the check, the result and the evidence reference.</p>
+              <p><strong>Export PDF</strong> in the top bar generates the report: a cover page with the report details, a summary with the score per area, the gaps with what to do, every answer by area, and the method and sources. Unanswered questions are listed in the report as not answered.</p>
+            </div>
+          </div>
+        </div></div>
+
+        <div class="panel" id="h-privacy" style="margin-bottom:16px"><div class="panel-body">
+          <div class="help-section">
+            <h3><svg class="help-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Privacy &amp; data handling</h3>
+            <div class="help-body">
+              <p>Your answers describe security gaps, so treat them, the saved file and the report as confidential. All scoring and report generation happen in your browser, and nothing is transmitted anywhere.</p>
+              <p>The page makes <strong>no network requests at all</strong>. It is a single HTML file with its PDF library built in, and a Content Security Policy blocks every outbound connection, so it also runs on an air-gapped machine. By default only your day/night mode choice is stored in the browser. Answers are stored only when you switch on Keep answers in this browser, and Clear all answers or switching it off removes them.</p>
+            </div>
+          </div>
+        </div></div>
+
+        <div class="panel" id="h-feedback" data-pd-site hidden style="margin-bottom:16px"><div class="panel-body">
+          <div class="help-section">
+            <h3><svg class="help-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Questions &amp; ideas</h3>
+            <div class="help-body">
+              <p>A question that reads unclearly, a reference that looks wrong, or a duty you think is missing? Go to the Plant Defence website and get in touch: <a class="pd-site-link" target="_blank" rel="noopener noreferrer"></a>.</p>
+              <p>Please don't send your answers or the report. Describe the question and what you would change.</p>
+            </div>
+          </div>
+        </div></div>
+
+        <div class="panel" id="h-about" style="margin-bottom:16px"><div class="panel-body">
+          <div class="help-section">
+            <h3><svg class="help-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>About</h3>
+            <div class="help-body">
+              <p><strong>Plant Defence Toolkit: NIS2 Self-Assessment</strong> <span id="about-version"></span>. Free OT security tools that run on your own machine.</p>
+              <p>This is a self-assessment, not an audit, a certification or legal advice. It does not decide whether NIS2 applies to you or whether you comply, and it does not represent approval by any authority. Provided as-is, without warranty. PDF generation uses jsPDF (MIT licence).</p>
+            </div>
+          </div>
+        </div></div>
+
+      </div>
+      </div>
+     </div>
+    </div>
+
+  </main>
+</div>
+
+<div class="toast-container" id="toasts"></div>
+
+<script>
+/*__VENDOR__*/
+</script>
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>
