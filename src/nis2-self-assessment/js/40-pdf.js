@@ -52,7 +52,7 @@ function pdfNewReport(doc, meta) {
   const d = new Date();
   const ymd = d.toISOString().slice(0, 10).replace(/-/g, '');
   const stInit = String(meta.station || 'XX').replace(/[^A-Za-z0-9]/g, '').slice(0, 4).toUpperCase() || 'SITE';
-  meta.ref = `PDT-NIS2-${stInit}-${ymd}`;
+  meta.ref = `PDT-${QB_META.reportRef}-${stInit}-${ymd}`;
   meta.version = APP_VERSION;
   meta.revision = '1.0';
   meta.generated = d;
@@ -70,7 +70,7 @@ function pdfBeginPage(sectionLabel) {
   doc.setFont('helvetica', 'normal');
   setColor(doc, 'faint', 'text');
   doc.setFontSize(7.6);
-  doc.text('\u00B7  NIS2 Self-Assessment  \u00B7  ' + RPT.meta.station, PDF.MARGIN + logoW + 2.5, 9.3);
+  doc.text('\u00B7  ' + QB_META.name + '  \u00B7  ' + RPT.meta.station, PDF.MARGIN + logoW + 2.5, 9.3);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(7.6);
   setColor(doc, 'muted', 'text');

@@ -1,11 +1,14 @@
 // Scoring, the Self-Assessment and Results pages, Setup, saving and CSV export.
+// Framework-specific text comes from QB_META in the question bank.
 
-const STORE_KEY = 'pd-nis2-answers-v1';
-const SAVE_TOOL_ID = 'plant-defence-nis2-self-assessment';
-const Q_BY_ID = Object.fromEntries(NIS2_QUESTIONS.map(q => [q.id, q]));
+const STORE_KEY = QB_META.storeKey;
+const SAVE_TOOL_ID = QB_META.saveToolId;
+const Q_BY_ID = Object.fromEntries(QB_QUESTIONS.map(q => [q.id, q]));
+const qid = id => String(id).replace(/\./g, '-');
+const refText = s => (QB_META.refPrefix ? QB_META.refPrefix + ' ' : '') + s;
 
 // The result of one question: what it counts as and how it is shown.
-function nis2Result(q) {
+function qbResult(q) {
   const a = State.answers[q.id] || {};
   const ans = a.a || '';
   if (!ans) return { state: 'open', score: null, label: 'Not answered', sev: 'muted' };
@@ -27,10 +30,10 @@ function scoreBand(score) {
 function fmtPct(score) { return score == null ? '—' : Math.round(score * 100) + '%'; }
 
 // Area score is the mean of its scored questions; overall is the mean of the scored areas.
-function nis2Summary() {
-  const areas = NIS2_AREAS.map(area => {
-    const qs = NIS2_QUESTIONS.filter(q => q.area === area.id);
-    const res = qs.map(q => ({ q, r: nis2Result(q) }));
+function qbSummary() {
+  const areas = QB_AREAS.map(area => {
+    const qs = QB_QUESTIONS.filter(q => q.area === area.id);
+    const res = qs.map(q => ({ q, r: qbResult(q) }));
     const scored = res.filter(x => x.r.score != null);
     const score = scored.length ? scored.reduce((s, x) => s + x.r.score, 0) / scored.length : null;
     return { area, qs, res, answered: res.filter(x => x.r.state !== 'open').length, score };
@@ -41,7 +44,7 @@ function nis2Summary() {
   const count = st => all.filter(x => x.r.state === st).length;
   return {
     areas, overall, all,
-    total: NIS2_QUESTIONS.length,
+    total: QB_QUESTIONS.length,
     answered: all.filter(x => x.r.state !== 'open').length,
     yes: count('yes') + count('verified'), verified: count('verified'), unverified: count('unverified'),
     partly: count('partly'), no: count('no'), na: count('na'), open: count('open'),
@@ -50,16 +53,20 @@ function nis2Summary() {
 }
 
 // Gaps, largest first: No, then Yes not evidenced, then Partly. Key measures first within each group.
-function nis2Gaps(sum) {
+function qbGaps(sum) {
   const rank = { no: 0, unverified: 1, partly: 2 };
-  const order = Object.fromEntries(NIS2_QUESTIONS.map((q, i) => [q.id, i]));
-  return (sum || nis2Summary()).all
+  const order = Object.fromEntries(QB_QUESTIONS.map((q, i) => [q.id, i]));
+  return (sum || qbSummary()).all
     .filter(x => x.r.state in rank)
     .sort((a, b) => (rank[a.r.state] - rank[b.r.state]) || ((b.q.key ? 1 : 0) - (a.q.key ? 1 : 0)) || (order[a.q.id] - order[b.q.id]));
 }
 
 function guideText(q) {
-  return q.guide && q.guide.length ? 'Regulation 2024/2690 Annex ' + q.guide.join(', ') : '';
+  return q.guide && q.guide.length && QB_META.guideLabel ? QB_META.guideLabel + ' ' + q.guide.join(', ') : '';
+}
+function primarySource() { return QB_META.sources[0]; }
+function sourceLine(src) {
+  return [src.title, src.ref, src.date, src.version].filter(Boolean).join(', ');
 }
 
 // ---- Self-Assessment page ----
@@ -75,32 +82,33 @@ function renderAreas() {
   if (!host) return;
   const sel = document.getElementById('q-area');
   if (sel && sel.options.length <= 1) {
-    sel.innerHTML = '<option value="">All areas</option>' + NIS2_AREAS.map(a => `<option value="${a.id}">${a.id}. ${escapeHtml(a.title)}</option>`).join('');
+    sel.innerHTML = '<option value="">All areas</option>' + QB_AREAS.map(a => `<option value="${escapeAttr(a.id)}">${escapeHtml(a.id)}. ${escapeHtml(a.title)}</option>`).join('');
   }
-  host.innerHTML = NIS2_AREAS.map(area => `
-    <div class="panel area${State.collapsed[area.id] ? ' collapsed' : ''}" id="area-${area.id}">
+  host.innerHTML = QB_AREAS.map(area => `
+    <div class="panel area${State.collapsed[area.id] ? ' collapsed' : ''}" id="area-${qid(area.id)}">
       <div class="area-head" onclick="toggleArea('${area.id}')">
-        <div class="area-num">${area.id}</div>
-        <div><div class="area-title">${escapeHtml(area.title)}</div><div class="area-art">NIS2 ${escapeHtml(area.art)}</div></div>
-        <div class="area-meta" id="area-meta-${area.id}"></div>
+        <div class="area-num">${escapeHtml(area.id)}</div>
+        <div><div class="area-title">${escapeHtml(area.title)}</div><div class="area-art">${escapeHtml(refText(area.art))}</div></div>
+        <div class="area-meta" id="area-meta-${qid(area.id)}"></div>
         <span class="area-chev"></span>
       </div>
       <div class="area-body">
         <div class="area-intro">${escapeHtml(area.intro)}</div>
-        ${NIS2_QUESTIONS.filter(q => q.area === area.id).map(q => `<div class="q" id="q-${q.id.replace('.', '-')}" data-qid="${q.id}">${questionHtml(q)}</div>`).join('')}
+        ${QB_QUESTIONS.filter(q => q.area === area.id).map(q => `<div class="q" id="q-${qid(q.id)}" data-qid="${q.id}">${questionHtml(q)}</div>`).join('')}
       </div>
     </div>`).join('');
-  NIS2_AREAS.forEach(a => renderAreaMeta(a.id));
+  QB_AREAS.forEach(a => renderAreaMeta(a.id));
   applyQuestionFilter();
 }
 
 function questionHtml(q) {
   const a = State.answers[q.id] || {};
-  const r = nis2Result(q);
-  const tags = [`<span class="pill muted">NIS2 ${escapeHtml(q.art)}</span>`];
+  const r = qbResult(q);
+  const k = qid(q.id);
+  const tags = [`<span class="pill muted">${escapeHtml(refText(q.art))}</span>`];
   if (q.key) tags.push('<span class="pill info">Key measure</span>');
   if (q.check) tags.push('<span class="pill muted">Check after Yes</span>');
-  const seg = NIS2_ANSWERS.map(o => `<button type="button" class="a-${o.v}${a.a === o.v ? ' on' : ''}" aria-pressed="${a.a === o.v}" onclick="setAnswer('${q.id}','${o.v}')">${o.label}</button>`).join('');
+  const seg = QB_ANSWERS.map(o => `<button type="button" class="a-${o.v}${a.a === o.v ? ' on' : ''}" aria-pressed="${a.a === o.v}" onclick="setAnswer('${q.id}','${o.v}')">${o.label}</button>`).join('');
   let check = '';
   if (q.check && a.a === 'yes') {
     const opts = q.check.options.map(o => `<button type="button" class="${a.c === o.v ? 'on' : ''}" aria-pressed="${a.c === o.v}" onclick="setCheck('${q.id}','${o.v}')">${escapeHtml(o.label)}</button>`).join('');
@@ -118,22 +126,23 @@ function questionHtml(q) {
   }
   const refs = [guideText(q), ...(q.iec || [])].filter(Boolean).join('  ·  ');
   return `
-    <div class="q-id">${q.id}</div>
+    <div class="q-id">${escapeHtml(q.id)}</div>
     <div>
       <div class="q-text">${escapeHtml(q.q)}</div>
       <div class="q-tags">${tags.join('')}</div>
       <div class="q-help">${escapeHtml(q.help)}</div>
       ${refs ? `<div class="q-refs">${escapeHtml(refs)}</div>` : ''}
-      <div class="seg-group" role="group" aria-label="Answer to ${q.id}">${seg}</div>
+      <div class="seg-group" role="group" aria-label="Answer to ${escapeAttr(q.id)}">${seg}</div>
       ${check}
-      <div class="q-ev"><label for="ev-${q.id.replace('.', '-')}">Evidence reference</label><input class="filter" id="ev-${q.id.replace('.', '-')}" maxlength="200" placeholder="Optional, e.g. document name and date" value="${escapeAttr(a.e || '')}" oninput="setEvidence('${q.id}',this.value)"></div>
+      <div class="q-ev"><label for="ev-${k}">Evidence reference</label><input class="filter" id="ev-${k}" maxlength="200" placeholder="Optional, e.g. document name and date" value="${escapeAttr(a.e || '')}" oninput="setEvidence('${q.id}',this.value)"></div>
     </div>`;
 }
 
 function renderQuestion(id) {
   const q = Q_BY_ID[id];
-  const el = document.getElementById('q-' + id.replace('.', '-'));
-  if (q && el) el.innerHTML = questionHtml(q);
+  if (!q) return;
+  const el = document.getElementById('q-' + qid(id));
+  if (el) el.innerHTML = questionHtml(q);
   renderAreaMeta(q.area);
   renderSummary();
   renderResults();
@@ -141,9 +150,9 @@ function renderQuestion(id) {
 }
 
 function renderAreaMeta(areaId) {
-  const el = document.getElementById('area-meta-' + areaId);
+  const el = document.getElementById('area-meta-' + qid(areaId));
   if (!el) return;
-  const s = nis2Summary().areas.find(a => a.area.id === areaId);
+  const s = qbSummary().areas.find(a => a.area.id === areaId);
   const band = scoreBand(s.score);
   el.innerHTML = `<span>${s.answered} of ${s.qs.length} answered</span><span class="pill ${band.sev}">${fmtPct(s.score)}</span>`;
 }
@@ -159,7 +168,7 @@ function kpiHtml(sum) {
 }
 
 function renderSummary() {
-  const sum = nis2Summary();
+  const sum = qbSummary();
   ['kpis-assess', 'kpis-results'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = kpiHtml(sum); });
   const cnt = document.getElementById('cnt-answered'); if (cnt) cnt.textContent = `${sum.answered}/${sum.total}`;
 }
@@ -185,11 +194,11 @@ function setEvidence(id, v) {
 
 function toggleArea(id) {
   State.collapsed[id] = !State.collapsed[id];
-  const el = document.getElementById('area-' + id);
+  const el = document.getElementById('area-' + qid(id));
   if (el) el.classList.toggle('collapsed', !!State.collapsed[id]);
 }
 function setAllAreas(collapsed) {
-  NIS2_AREAS.forEach(a => { State.collapsed[a.id] = collapsed; const el = document.getElementById('area-' + a.id); if (el) el.classList.toggle('collapsed', collapsed); });
+  QB_AREAS.forEach(a => { State.collapsed[a.id] = collapsed; const el = document.getElementById('area-' + qid(a.id)); if (el) el.classList.toggle('collapsed', collapsed); });
 }
 
 // Filters hide questions and areas; a filtered area opens so its questions are visible.
@@ -198,20 +207,20 @@ function applyQuestionFilter() {
   const fArea = document.getElementById('q-area')?.value || '';
   const fShow = document.getElementById('q-show')?.value || '';
   const filtering = !!(text || fArea || fShow);
-  NIS2_AREAS.forEach(area => {
+  QB_AREAS.forEach(area => {
     let visible = 0;
-    NIS2_QUESTIONS.filter(q => q.area === area.id).forEach(q => {
-      const r = nis2Result(q);
+    QB_QUESTIONS.filter(q => q.area === area.id).forEach(q => {
+      const r = qbResult(q);
       let show = !fArea || fArea === area.id;
       if (show && text) show = [q.id, q.q, q.help, q.title, q.art].join(' ').toLowerCase().includes(text);
       if (show && fShow === 'open') show = r.state === 'open' || !!r.pending;
       if (show && fShow === 'gaps') show = ['no', 'partly', 'unverified'].includes(r.state);
       if (show && fShow === 'unverified') show = r.state === 'unverified';
-      const el = document.getElementById('q-' + q.id.replace('.', '-'));
+      const el = document.getElementById('q-' + qid(q.id));
       if (el) el.classList.toggle('hidden', !show);
       if (show) visible++;
     });
-    const ael = document.getElementById('area-' + area.id);
+    const ael = document.getElementById('area-' + qid(area.id));
     if (ael) {
       ael.style.display = visible ? '' : 'none';
       if (filtering && visible) ael.classList.remove('collapsed');
@@ -222,14 +231,14 @@ function applyQuestionFilter() {
 
 // ---- Results page ----
 function renderResults() {
-  const sum = nis2Summary();
+  const sum = qbSummary();
   const tb = document.getElementById('area-tbody');
   if (tb) tb.innerHTML = sum.areas.map(s => {
     const band = scoreBand(s.score);
     const w = s.score == null ? 0 : Math.round(s.score * 100);
     return `<tr>
-      <td><strong>${s.area.id}. ${escapeHtml(s.area.title)}</strong></td>
-      <td class="muted">${escapeHtml(s.area.art)}</td>
+      <td><strong>${escapeHtml(s.area.id)}. ${escapeHtml(s.area.title)}</strong></td>
+      <td class="muted">${escapeHtml(s.area.short || s.area.art)}</td>
       <td>${s.answered} of ${s.qs.length}</td>
       <td style="white-space:nowrap"><span class="score-bar"><span class="${band.sev}" style="width:${w}%"></span></span>${fmtPct(s.score)}</td>
       <td><span class="pill ${band.sev}">${band.label}</span></td>
@@ -237,10 +246,10 @@ function renderResults() {
   }).join('');
   const gb = document.getElementById('gap-tbody');
   if (gb) {
-    const gaps = nis2Gaps(sum);
+    const gaps = qbGaps(sum);
     gb.innerHTML = gaps.length ? gaps.map(({ q, r }) => `<tr>
-      <td><strong>${q.id}</strong></td>
-      <td class="wrap"><strong>${escapeHtml(q.title)}</strong>${q.key ? ' <span class="pill info">Key measure</span>' : ''}<div class="muted" style="font-size:12px;margin-top:2px">NIS2 ${escapeHtml(q.art)}${r.opt ? '  ·  Check: ' + escapeHtml(r.opt.label) : r.pending ? '  ·  Check not answered' : ''}</div></td>
+      <td><strong>${escapeHtml(q.id)}</strong></td>
+      <td class="wrap"><strong>${escapeHtml(q.title)}</strong>${q.key ? ' <span class="pill info">Key measure</span>' : ''}<div class="muted" style="font-size:12px;margin-top:2px">${escapeHtml(refText(q.art))}${r.opt ? '  ·  Check: ' + escapeHtml(r.opt.label) : r.pending ? '  ·  Check not answered' : ''}</div></td>
       <td><span class="pill ${r.sev}">${r.state === 'no' ? 'No' : r.label}</span></td>
       <td class="wrap">${escapeHtml(q.action)}</td>
     </tr>`).join('')
@@ -250,23 +259,41 @@ function renderResults() {
 
 function csvCell(v) { const s = String(v == null ? '' : v); return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
 function exportAnswersCsv() {
-  const head = ['No.', 'Area', 'NIS2 article', 'Key measure', 'Question', 'Answer', 'Check question', 'Check answer', 'Result', 'Counts as', 'Evidence reference', 'What to do'];
-  const rows = NIS2_QUESTIONS.map(q => {
+  const head = ['No.', 'Area', QB_META.refHeader, 'Key measure', 'Question', 'Answer', 'Check question', 'Check answer', 'Result', 'Counts as', 'Evidence reference', 'What to do'];
+  const rows = QB_QUESTIONS.map(q => {
     const a = State.answers[q.id] || {};
-    const r = nis2Result(q);
-    const area = NIS2_AREAS.find(x => x.id === q.area);
-    const ansLabel = (NIS2_ANSWERS.find(o => o.v === a.a) || {}).label || '';
+    const r = qbResult(q);
+    const area = QB_AREAS.find(x => x.id === q.area);
+    const ansLabel = (QB_ANSWERS.find(o => o.v === a.a) || {}).label || '';
     return [q.id, area.title, q.art, q.key ? 'Yes' : '', q.q, ansLabel,
       q.check && a.a === 'yes' ? q.check.q : '', r.opt ? r.opt.label : '',
       r.label, r.score == null ? '' : Math.round(r.score * 100) + '%', a.e || '',
       ['no', 'partly', 'unverified'].includes(r.state) ? q.action : ''];
   });
-  const csv = [head, ...rows].map(r => r.map(csvCell).join(',')).join('\r\n');
-  downloadText('﻿' + csv, `Plant_Defence_NIS2_Self-Assessment_${fileSite()}_${new Date().toISOString().slice(0, 10)}.csv`, 'text/csv');
+  const src = primarySource();
+  const foot = [[], ['Source', sourceLine(src)], ['Link', src.url], ['Source last checked', src.checked]];
+  const csv = [head, ...rows, ...foot].map(r => r.map(csvCell).join(',')).join('\r\n');
+  downloadText('﻿' + csv, `Plant_Defence_${QB_META.fileTag}_Self-Assessment_${fileSite()}_${new Date().toISOString().slice(0, 10)}.csv`, 'text/csv');
   toast('ok', 'CSV exported');
 }
 
-// ---- Setup, saving and browser storage ----
+// ---- Setup, scope fields, saving and browser storage ----
+function scopeEmpty() { return Object.fromEntries(QB_META.scope.map(f => [f.key, ''])); }
+
+function renderScopeFields() {
+  const host = document.getElementById('scope-fields');
+  if (!host || host.childElementCount) return;
+  const LBL = 'style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--text-muted)"';
+  host.innerHTML = QB_META.scope.map(f => {
+    const id = 'sc-' + f.key;
+    if (f.type === 'select') {
+      return `<label ${LBL}>${escapeHtml(f.label)}<select class="filter" id="${id}" style="min-width:190px;font-family:var(--sans)" onchange="setScope('${f.key}',this.value)"><option value="">${escapeHtml(f.empty || 'Not selected')}</option>${f.options.map(o => `<option value="${escapeAttr(o)}">${escapeHtml(o)}</option>`).join('')}</select></label>`;
+    }
+    const list = f.suggestions ? `<datalist id="${id}-list">${f.suggestions.map(o => `<option value="${escapeAttr(o)}">`).join('')}</datalist>` : '';
+    return `<label ${LBL}>${escapeHtml(f.label)}<input class="filter" id="${id}" ${f.suggestions ? `list="${id}-list"` : ''} placeholder="${escapeAttr(f.placeholder || '')}" style="min-width:190px;font-family:var(--sans)" oninput="setScope('${f.key}',this.value)">${list}</label>`;
+  }).join('');
+}
+
 function setDetail(k, v) {
   if (k === 'classification') State.config.reportClassification = v; else State.report[k] = v;
   markChanged(); updateSetupSummary();
@@ -274,14 +301,11 @@ function setDetail(k, v) {
 function setScope(k, v) { State.scope[k] = v; markChanged(); }
 
 function syncSetupFields() {
-  const ms = document.getElementById('sc-ms');
-  if (ms && ms.options.length <= 1) ms.innerHTML = '<option value="">Not selected</option>' + EU_MEMBER_STATES.map(m => `<option>${m}</option>`).join('');
-  const dl = document.getElementById('sector-list');
-  if (dl && !dl.options.length) dl.innerHTML = NIS2_SECTORS.map(s => `<option value="${escapeAttr(s)}">`).join('');
+  renderScopeFields();
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
   set('rpt-org', State.report.org); set('rpt-site', State.report.site); set('rpt-reviewer', State.report.reviewer);
   set('rpt-class', State.config.reportClassification);
-  set('sc-type', State.scope.entityType); set('sc-ms', State.scope.memberState); set('sc-sector', State.scope.sector);
+  QB_META.scope.forEach(f => set('sc-' + f.key, State.scope[f.key]));
   const kl = document.getElementById('keep-local'); if (kl) kl.checked = State.keepLocal;
   setRowState('keep', State.keepLocal, State.keepLocal ? '✓ On · answers are kept in this browser' : '');
   updateSetupSummary();
@@ -307,16 +331,16 @@ function snapshot() {
     answers: JSON.parse(JSON.stringify(State.answers))
   };
 }
-// Only known questions, answers and check options are taken from a file.
+// Only known questions, answers, check options and scope values are taken from a file.
 function applySnapshot(data) {
-  if (!data || data.tool !== SAVE_TOOL_ID || typeof data.answers !== 'object') throw new Error('Not a file saved by the NIS2 Self-Assessment');
+  if (!data || data.tool !== SAVE_TOOL_ID || typeof data.answers !== 'object') throw new Error('Not a file saved by the ' + QB_META.name);
   const str = (v, n) => String(v == null ? '' : v).slice(0, n);
   const answers = {};
   Object.entries(data.answers).forEach(([id, a]) => {
     const q = Q_BY_ID[id];
     if (!q || !a || typeof a !== 'object') return;
     const out = {};
-    if (NIS2_ANSWERS.some(o => o.v === a.a)) out.a = a.a;
+    if (QB_ANSWERS.some(o => o.v === a.a)) out.a = a.a;
     if (out.a === 'yes' && q.check && q.check.options.some(o => o.v === a.c)) out.c = a.c;
     if (a.e) out.e = str(a.e, 200);
     if (out.a || out.e) answers[id] = out;
@@ -325,11 +349,12 @@ function applySnapshot(data) {
   const r = data.report || {}, s = data.scope || {};
   State.report = { org: str(r.org, 120), site: str(r.site, 120), reviewer: str(r.reviewer, 120) };
   State.config.reportClassification = str(r.classification, 120);
-  State.scope = {
-    entityType: ['Essential entity', 'Important entity'].includes(s.entityType) ? s.entityType : '',
-    memberState: EU_MEMBER_STATES.includes(s.memberState) ? s.memberState : '',
-    sector: str(s.sector, 80)
-  };
+  State.scope = scopeEmpty();
+  QB_META.scope.forEach(f => {
+    const v = s[f.key];
+    if (f.type === 'select') State.scope[f.key] = f.options.includes(v) ? v : '';
+    else State.scope[f.key] = str(v, 80);
+  });
 }
 
 function downloadText(text, name, mime) {
@@ -343,7 +368,7 @@ function downloadText(text, name, mime) {
 function fileSite() { return ((State.report.site || '').trim() || 'Site').replace(/[^a-zA-Z0-9]+/g, '_'); }
 
 function saveAnswersFile() {
-  downloadText(JSON.stringify(snapshot(), null, 2), `Plant_Defence_NIS2_answers_${fileSite()}_${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
+  downloadText(JSON.stringify(snapshot(), null, 2), `Plant_Defence_${QB_META.fileTag}_answers_${fileSite()}_${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
   State.dirty = false;
   setRowState('save', true, `✓ Saved ${new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })} · keep the file confidential`);
   toast('ok', 'Answers saved to a file');

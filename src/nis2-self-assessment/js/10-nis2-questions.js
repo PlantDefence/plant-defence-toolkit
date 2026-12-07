@@ -2,6 +2,57 @@
 // Sources: Directive (EU) 2022/2555 (NIS2). Guidance only: the Annex of Commission Implementing
 // Regulation (EU) 2024/2690, which legally applies to digital providers, and IEC 62443.
 
+const QB_META = {
+  id: 'nis2',
+  name: 'NIS2 Self-Assessment',
+  toolShort: 'NIS2 Self-Assessment',
+  framework: 'NIS2 Directive',
+  shortFramework: 'NIS2 Directive',
+  fileTag: 'NIS2',
+  reportRef: 'NIS2',
+  refPrefix: 'NIS2',
+  refHeader: 'NIS2 article',
+  areaRefHeader: 'NIS2',
+  coverLabel: 'NIS2 DIRECTIVE  \u00B7  OT ENVIRONMENT',
+  coverTitle: ['NIS2', 'Self-Assessment'],
+  saveToolId: 'plant-defence-nis2-self-assessment',
+  storeKey: 'pd-nis2-answers-v1',
+  questionsAbout: 'questions on the NIS2 duties that reach OT',
+  basis: 'Articles 3, 20, 21, 23, 32 and 33 of the NIS2 Directive',
+  checkWindow: 'Where a check asks about a date, the window is 12 months.',
+  guideLabel: 'Regulation 2024/2690 Annex',
+  scope: [
+    { key: 'entityType', label: 'Entity type under NIS2', type: 'select', empty: 'Not confirmed yet', coverLabel: 'ENTITY TYPE', coverEmpty: 'Not confirmed',
+      options: ['Essential entity', 'Important entity'] },
+    { key: 'memberState', label: 'Member State', type: 'select', empty: 'Not selected', coverLabel: 'MEMBER STATE',
+      options: ['Austria', 'Belgium', 'Bulgaria', 'Croatia', 'Cyprus', 'Czechia', 'Denmark', 'Estonia', 'Finland', 'France',
+        'Germany', 'Greece', 'Hungary', 'Ireland', 'Italy', 'Latvia', 'Lithuania', 'Luxembourg', 'Malta', 'Netherlands',
+        'Poland', 'Portugal', 'Romania', 'Slovakia', 'Slovenia', 'Spain', 'Sweden'] },
+    { key: 'sector', label: 'Sector', type: 'text', placeholder: 'e.g. Energy', coverLabel: 'SECTOR',
+      suggestions: ['Energy', 'Transport', 'Drinking water', 'Waste water', 'Health', 'Digital infrastructure', 'Space',
+        'Chemicals', 'Food', 'Manufacturing', 'Waste management', 'Postal and courier services', 'Research'] }
+  ],
+  sources: [
+    { role: 'Primary source', title: 'Directive (EU) 2022/2555 (NIS2 Directive)', cover: 'Directive (EU) 2022/2555, 14 Dec 2022', ref: 'OJ L 333, 27.12.2022, pp. 80 to 152',
+      publisher: 'European Parliament and Council of the European Union',
+      version: 'as published, with the corrigendum of 22.12.2023', date: '14 December 2022',
+      url: 'https://eur-lex.europa.eu/eli/dir/2022/2555/oj',
+      checked: '7 December 2026',
+      note: 'Applies through the national law of each Member State.' },
+    { role: 'Guidance only', title: 'Commission Implementing Regulation (EU) 2024/2690, Annex', ref: 'ELI reg_impl/2024/2690',
+      publisher: 'European Commission', version: 'as published', date: '17 October 2024',
+      url: 'https://eur-lex.europa.eu/eli/reg_impl/2024/2690/oj',
+      checked: '7 December 2026',
+      note: 'Legally applies to digital providers such as cloud, data centre and managed service providers, not to plants; used for its detailed description of the Article 21 measures.' },
+    { role: 'Cross-references (guidance)', title: 'IEC 62443 series, Security for industrial automation and control systems', ref: '',
+      publisher: 'International Electrotechnical Commission (IEC)', version: '', date: '', url: 'https://webstore.iec.ch/', checked: '',
+      note: 'Shown as guidance on how to meet a measure in an industrial environment.' }
+  ],
+  sourceNote: 'All sources are official EU texts and an international standard; no vendor or consultancy material is used.',
+  notIncluded: '',
+  limitations: 'This is a self-assessment based on the answers given. The tool does not review the evidence behind an answer; the check questions only test the most common reasons a Yes is too optimistic. It is not an audit, a certification or legal advice, and it does not decide whether NIS2 applies or whether the organisation complies. NIS2 applies through national law, which can add requirements or set different details, so check the law and guidance of the Member State as well. The results support, but do not replace, a review by people who know the site.'
+};
+
 // A check question appears only after Yes. When the chosen option is not ok, the Yes counts as Partly.
 const WITHIN_12M = [
   { v: 'recent', label: 'In the last 12 months', ok: true },
@@ -9,7 +60,7 @@ const WITHIN_12M = [
   { v: 'never', label: 'Never, or I don\'t know', ok: false }
 ];
 
-const NIS2_AREAS = [
+const QB_AREAS = [
   { id: '1', title: 'Scope and registration', art: 'Art. 3',
     intro: 'NIS2 applies through national law. Whether an entity is essential or important depends on its sector and size, and entities must give the authority their details.' },
   { id: '2', title: 'Management approval and oversight', art: 'Art. 20(1)',
@@ -42,7 +93,7 @@ const NIS2_AREAS = [
     intro: 'Essential entities are supervised before and after the fact, including inspections and audits. Important entities are supervised after the fact.' }
 ];
 
-const NIS2_QUESTIONS = [
+const QB_QUESTIONS = [
   // 1 Scope and registration
   { id: '1.1', area: '1', art: 'Art. 3', key: true,
     title: 'Entity type confirmed',
@@ -396,19 +447,9 @@ const NIS2_QUESTIONS = [
 ];
 
 // Answer values and their scores. N/A and unanswered questions are left out of the averages.
-const NIS2_ANSWERS = [
+const QB_ANSWERS = [
   { v: 'yes', label: 'Yes', score: 1 },
   { v: 'partly', label: 'Partly', score: 0.5 },
   { v: 'no', label: 'No', score: 0 },
   { v: 'na', label: 'N/A', score: null }
-];
-
-const NIS2_SECTORS = [
-  'Energy', 'Transport', 'Drinking water', 'Waste water', 'Health', 'Digital infrastructure', 'Space',
-  'Chemicals', 'Food', 'Manufacturing', 'Waste management', 'Postal and courier services', 'Research'
-];
-const EU_MEMBER_STATES = [
-  'Austria', 'Belgium', 'Bulgaria', 'Croatia', 'Cyprus', 'Czechia', 'Denmark', 'Estonia', 'Finland', 'France',
-  'Germany', 'Greece', 'Hungary', 'Ireland', 'Italy', 'Latvia', 'Lithuania', 'Luxembourg', 'Malta', 'Netherlands',
-  'Poland', 'Portugal', 'Romania', 'Slovakia', 'Slovenia', 'Spain', 'Sweden'
 ];

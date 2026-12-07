@@ -10,5 +10,5 @@ const State = {
   dirty: false,
   config: { reportClassification: '' },
   report: { site: '', org: '', reviewer: '' },
-  scope: { entityType: '', memberState: '', sector: '' },
+  scope: {},
 };

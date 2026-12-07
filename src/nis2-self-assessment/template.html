@@ -49,7 +49,7 @@
         <button class="help-btn" onclick="openHelp()" title="Help &amp; Guide" aria-label="Help and guide">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         </button>
-        <button class="save-btn" onclick="generateNis2Pdf()" title="Generate the NIS2 self-assessment PDF report" aria-label="Export PDF report">
+        <button class="save-btn" onclick="generatePdfReport()" title="Generate the NIS2 self-assessment PDF report" aria-label="Export PDF report">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
           <span>Export PDF</span>
         </button>
@@ -102,20 +102,7 @@
           <div style="font-size:12px;color:var(--text-muted)">Optional. Shown on the cover of the report. Answer the questions for the OT environment of the site above.</div>
         </div>
         <div class="panel-body" style="border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:14px;align-items:center">
-          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--text-muted)">Entity type under NIS2
-            <select class="filter" id="sc-type" style="min-width:190px;font-family:var(--sans)" onchange="setScope('entityType',this.value)">
-              <option value="">Not confirmed yet</option>
-              <option value="Essential entity">Essential entity</option>
-              <option value="Important entity">Important entity</option>
-            </select>
-          </label>
-          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--text-muted)">Member State
-            <select class="filter" id="sc-ms" style="min-width:190px;font-family:var(--sans)" onchange="setScope('memberState',this.value)"><option value="">Not selected</option></select>
-          </label>
-          <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--text-muted)">Sector
-            <input class="filter" id="sc-sector" list="sector-list" placeholder="e.g. Energy" style="min-width:190px;font-family:var(--sans)" oninput="setScope('sector',this.value)">
-            <datalist id="sector-list"></datalist>
-          </label>
+          <div id="scope-fields" style="display:contents"></div>
         </div>
       </div>
 
@@ -159,6 +146,7 @@
     <section class="tab active" id="tab-assess">
       <div class="page-title"><h1>NIS2 Self-Assessment</h1></div>
       <p class="page-sub">45 questions on the NIS2 duties that reach the OT environment of a site, in 15 areas. Answer for OT specifically: an IT policy that does not cover the plant does not count. Some answers of Yes are followed by a check question, and the score only counts a Yes in full when the check confirms it.</p>
+      <p class="page-sub source-box" id="source-box"></p>
 
       <div class="panel" style="margin-bottom:18px">
         <div class="panel-body">
@@ -281,12 +269,15 @@
         <div class="panel" id="h-sources" style="margin-bottom:16px"><div class="panel-body">
           <div class="help-section">
             <h3><svg class="help-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Sources</h3>
+            <p class="help-lead">Where every question comes from, with the version, publication date and the date the source was last checked.</p>
             <div class="help-body">
-              <p><strong>NIS2 Directive.</strong> Directive (EU) 2022/2555, the official text on EUR-Lex. Every question cites the article it comes from.</p>
-              <p><strong>Guidance only: Regulation 2024/2690.</strong> Where the directive is broad, the help text points to the Annex of Commission Implementing Regulation (EU) 2024/2690, which describes the Article 21 measures in detail. Legally it applies to digital providers such as cloud, data centre and managed service providers, not to plants, so it is used as guidance.</p>
-              <p><strong>Cross-references: IEC 62443.</strong> The international standard series for industrial automation and control system security, shown as guidance on how to meet a measure in OT.</p>
+              <table class="help-table">
+                <thead><tr><th>Document</th><th>Publisher</th><th>Date</th><th>Last checked</th><th>Link</th></tr></thead>
+                <tbody id="help-sources"></tbody>
+              </table>
+              <p>Every question cites the article it comes from. Where the directive is broad, the help text points to the Annex of Implementing Regulation (EU) 2024/2690, used as guidance only because legally it applies to digital providers such as cloud, data centre and managed service providers, not to plants. IEC 62443 references show how to meet a measure in OT.</p>
               <div class="help-note">All sources are official EU texts and an international standard. No vendor or consultancy material is used. NIS2 reaches you through your national law, which can add requirements or set different details, so check the law and guidance of your own Member State as well.</div>
-            </div>
+</div>
           </div>
         </div></div>
 

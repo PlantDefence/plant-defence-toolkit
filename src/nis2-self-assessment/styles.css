@@ -722,3 +722,10 @@
   #tab-assess .filter-bar .btn { white-space: nowrap; }
   #kpis-assess, #kpis-results { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   @media (max-width: 1000px) { #kpis-assess, #kpis-results { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .source-box { margin: -12px 0 20px; font-size: 12.5px; }
+  .source-box a { color: var(--primary); font-weight: 600; text-decoration: none; }
+  .source-box a:hover { text-decoration: underline; }
+  .source-box .src-checked { margin-left: 8px; color: var(--text-faint); white-space: nowrap; }
+  .help-table a { color: var(--primary); text-decoration: none; word-break: break-all; }
+  #help-sources td:first-child { white-space: normal; min-width: 220px; }
+  #help-sources a { word-break: normal; white-space: nowrap; }
