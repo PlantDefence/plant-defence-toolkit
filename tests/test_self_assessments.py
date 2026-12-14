@@ -1,6 +1,7 @@
 """Check the self-assessment modules: question banks, sources, scoring rules, example answers and the saved-file filter.
 
-Covers nis2-self-assessment.html, bahrain-baseline-self-assessment.html and saudi-otcc-self-assessment.html.
+Covers nis2-self-assessment.html, bahrain-baseline-self-assessment.html, saudi-otcc-self-assessment.html
+and ot-barriers-self-assessment.html.
 For the OTCC it also checks the facility levels against tests/data/otcc_levels.json, read from the NCA PDF.
 Needs Python Playwright (pip install playwright; playwright install chromium)."""
 import json, pathlib, sys
@@ -38,6 +39,16 @@ MODULES = {
         "example": {"overall": 0.558, "counts": [84, 31, 8, 17, 20, 15, 1], "gaps": ["1-3-1-5", "1-5-3-5", "1-6-2"]},
         "scope_bad": {"level": "L4, very high", "orgType": "Other"},
         "levels": True,
+    },
+    "ot-barriers-self-assessment.html": {
+        "areas": 13, "questions": 50, "checks": 29,
+        "per_area": [4, 3, 4, 5, 4, 4, 4, 4, 3, 4, 4, 3, 4],
+        "cases": [("13.3", {"a": "yes", "c": "recent"}, "verified", 1), ("13.3", {"a": "yes", "c": "older"}, "unverified", 0.5),
+                  ("1.1", {"a": "yes", "c": "recent"}, "verified", 1), ("2.1", {"a": "yes", "c": "outdated"}, "unverified", 0.5),
+                  ("4.1", {"a": "yes", "c": "found"}, "unverified", 0.5), ("4.4", {"a": "na"}, "na", None), ("7.2", {"a": "yes"}, "yes", 1),
+                  ("6.3", {"a": "partly"}, "partly", 0.5), ("6.3", {"a": "no"}, "no", 0), ("6.3", {}, "open", None)],
+        "example": {"overall": 0.522, "counts": [50, 13, 6, 13, 14, 10, 0], "gaps": ["2.2", "3.4", "5.4"]},
+        "scope_bad": {"sector": "Space", "sis": "Maybe"},
     },
 }
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## OT Security Barriers Self-Assessment 1.0 (2026-12-14)
+
+- First version. Generic self-assessment of the OT environment of a site against 13 security barriers, from governance and policy to backup and restore: 50 questions, one area per barrier. Not tied to a country or regulation.
+- 29 questions have a check question after Yes. Where a check asks about a date, the window is 12 months, two years for the review of the policy, and three months for the offline copy of the backups.
+- Each question cites NIST SP 800-82r3 by section, CISA CPG 2.0 by goal title and IEC 62443 by part and requirement number only. The questions are written in our own words, and the US origin of two of the references is stated on the Help page, in the PDF report and on the website.
+- Scope on the Setup page: sector, and whether the site has safety instrumented systems.
+- Same scoring, PDF layout, saving and privacy model as the other self-assessments. It is also built into the Plant Defence website.
+
 ## Saudi OTCC Self-Assessment 1.0 (2026-12-14)
 
 - First version. Self-assessment of the OT environment of a facility against the Operational Technology Cybersecurity Controls (OTCC-1:2022) of the National Cybersecurity Authority (NCA) of Saudi Arabia: 84 questions in the 23 subdomains of the standard, covering all 150 controls and subcontrols that carry a level.

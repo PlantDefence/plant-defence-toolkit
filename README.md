@@ -12,14 +12,15 @@ Free OT security tools that run entirely on your own machine. Each tool is a sin
 | NIS2 Self-Assessment | [`nis2-self-assessment.html`](nis2-self-assessment.html) | Self-assessment of the OT environment of a site against the NIS2 Directive: 45 questions in 15 areas, with check questions that test a Yes. Exports CSV and a PDF report. |
 | Bahrain Baseline Self-Assessment | [`bahrain-baseline-self-assessment.html`](bahrain-baseline-self-assessment.html) | Self-assessment of the OT environment of a site against the Baseline Cybersecurity Controls of the NCSC of the Kingdom of Bahrain: 55 questions in 18 areas, with check questions that test a Yes. Exports CSV and a PDF report. |
 | Saudi OTCC Self-Assessment | [`saudi-otcc-self-assessment.html`](saudi-otcc-self-assessment.html) | Self-assessment of the OT environment of a facility against the Operational Technology Cybersecurity Controls (OTCC-1:2022) of the NCA of Saudi Arabia, by facility level: 84 questions at L1, 66 at L2 and 37 at L3, with check questions that test a Yes. Exports CSV and a PDF report. |
+| OT Security Barriers Self-Assessment | [`ot-barriers-self-assessment.html`](ot-barriers-self-assessment.html) | Generic self-assessment of the OT environment of a site against 13 security barriers, from governance to backup and restore: 50 questions, with check questions that test a Yes and references to IEC 62443, NIST SP 800-82r3 and CISA CPG 2.0. Not tied to a country or regulation. Exports CSV and a PDF report. |
 
 ## Download and run offline
 
 These tools are meant to run on your own machine, not on a website. Configurations and policy reports contain sensitive information, so nothing here asks you to upload them anywhere.
 
-The NIS2, Bahrain Baseline and Saudi OTCC self-assessments are also built into the [Plant Defence website](https://plantdefence.net), with the same questions, checks, scoring and PDF report. The download is recommended: your answers describe your site's security gaps, and offline they never leave your machine.
+The NIS2, Bahrain Baseline, Saudi OTCC and OT Security Barriers self-assessments are also built into the [Plant Defence website](https://plantdefence.net), with the same questions, checks, scoring and PDF report. The download is recommended: your answers describe your site's security gaps, and offline they never leave your machine.
 
-1. Each tool has its own releases. On the **Releases** page (on the right of this repository), open the newest release of the tool you need and download its HTML file (`firewall-review.html`, `switch-review.html`, `gpo-review.html`, `nis2-self-assessment.html`, `bahrain-baseline-self-assessment.html` or `saudi-otcc-self-assessment.html`).
+1. Each tool has its own releases. On the **Releases** page (on the right of this repository), open the newest release of the tool you need and download its HTML file (`firewall-review.html`, `switch-review.html`, `gpo-review.html`, `nis2-self-assessment.html`, `bahrain-baseline-self-assessment.html`, `saudi-otcc-self-assessment.html` or `ot-barriers-self-assessment.html`).
 2. Check that the file has not been altered. Compare its SHA-256 hash with the value in `SHA256SUMS.txt` from the same release, for example:
    - Windows PowerShell: `Get-FileHash .\switch-review.html -Algorithm SHA256`
    - Windows command prompt: `certutil -hashfile switch-review.html SHA256`
@@ -311,6 +312,52 @@ The same as the NIS2 Self-Assessment. The scope fields on the **Setup** page are
 
 Open `saudi-otcc-self-assessment.html`, go to **Setup** and click **Load** on *Example answers*: a made-up set of answers for a fictional facility. Change the facility level to see the questions and the score change.
 
+## OT Security Barriers Self-Assessment
+
+### What it covers
+
+50 questions on 13 security barriers for the OT environment of a site, from governance and policy to backup and restore. The barriers and questions are written for this module and are not tied to a country or a regulation, so the module suits a first baseline, a comparison between sites, or a site where no national OT framework applies. Physical security, change management, training and the security of safety instrumented systems are covered inside the barriers.
+
+| Area (barrier) | NIST SP 800-82r3 sections | Questions | Check questions |
+|---|---|---|---|
+| 1 Governance and policy | 6.1.2, 6.2.2 | 4 | 3 |
+| 2 Risk management | 4.1, 6.1.3, 6.1.4 | 3 | 2 |
+| 3 Asset inventory | 6.1.1 | 4 | 2 |
+| 4 Network segmentation and boundary protection | 5.2.3, 6.2.9 | 5 | 3 |
+| 5 Remote access | 6.2.10 | 4 | 3 |
+| 6 Accounts, passwords and privileges | 6.2.1 | 4 | 2 |
+| 7 System hardening | 5.2.2, 6.2.4, 6.2.6 | 4 | 2 |
+| 8 Patching and vulnerability management | 6.2.11, 6.1.3 | 4 | 2 |
+| 9 Malware protection and removable media | 5.2.5, 6.2.7, 6.3.2 | 3 | 2 |
+| 10 Logging and monitoring | 6.2.12, 6.3.1, 6.3.2 | 4 | 2 |
+| 11 Incident response | 6.4.1 to 6.4.5 | 4 | 2 |
+| 12 Third parties and suppliers | 4.2.1, 6.1.5, 6.2.5 | 3 | 1 |
+| 13 Backup and restore | 6.2.4, 6.5.1 | 4 | 3 |
+
+Each question cites the sections of NIST SP 800-82r3, the goals of CISA CPG 2.0 by title, and IEC 62443 by part and requirement number, where you can read more. 14 questions are marked as key measures.
+
+### Scoring
+
+Scoring works as in the NIS2 Self-Assessment, with 29 check questions. Where a check asks about a date, the window is 12 months, two years for the review of the policy, and three months for the offline copy of the backups. These windows are common practice chosen for this module; the references do not set them.
+
+### Sources
+
+| Source | Reference and version | Publisher | Date | Last checked |
+|---|---|---|---|---|
+| [Guide to Operational Technology (OT) Security](https://csrc.nist.gov/pubs/sp/800/82/r3/final), cited by section | NIST SP 800-82r3 | National Institute of Standards and Technology (NIST), United States | September 2023 | 14 December 2026 |
+| [Cross-Sector Cybersecurity Performance Goals](https://www.cisa.gov/resources-tools/resources/cpg-20-report), cited by goal title | CPG 2.0, which replaces version 1.0.1 of March 2023 | Cybersecurity and Infrastructure Security Agency (CISA), United States | 11 December 2025 | 14 December 2026 |
+| [IEC 62443 series](https://webstore.iec.ch/), cited by part and requirement number | Parts 2-1 (edition 2, 2024), 2-3, 2-4, 3-2 and 3-3 | International Electrotechnical Commission (IEC) | | 14 December 2026 |
+
+Two of the three references are United States government publications. They are free and widely used, but their wording, priorities and examples reflect US practice and US policy for critical infrastructure. IEC 62443 is an international standard, developed through the IEC by national committees from many countries; only part and requirement numbers are cited, and the questions are written in our own words. The links from questions to CPG goals and IEC 62443 requirements are our own and are not endorsed by NIST, CISA or the IEC. No vendor or consultancy material is used. Where a national framework applies, such as NIS2 in the EU or the controls of a national cyber authority, that framework comes first.
+
+### Report and saving
+
+The same as the NIS2 Self-Assessment. The scope fields on the **Setup** page are the sector and whether the site has safety instrumented systems. The PDF report and the CSV export list the three references.
+
+### Try it
+
+Open `ot-barriers-self-assessment.html`, go to **Setup** and click **Load** on *Example answers*: a made-up set of answers for a fictional site.
+
 ## Privacy
 
 - Files and answers are read and analysed inside your browser and are never transmitted.
@@ -321,13 +368,13 @@ Open `saudi-otcc-self-assessment.html`, go to **Setup** and click **Load** on *E
 
 These are static reviews of configuration text. They do not test reachability, routing, NAT, the traffic that actually flows or the devices connected to a port. Results support, but do not replace, review by an engineer who knows the site and its zone and conduit model.
 
-The self-assessments are based on the answers given. They are not an audit, a certification or legal advice, and they do not decide whether NIS2, the Bahrain controls or the Saudi OTCC apply to you or whether you comply. The Saudi OTCC Self-Assessment does not set the facility level. They do not represent approval by any regulator.
+The self-assessments are based on the answers given. They are not an audit, a certification or legal advice, and they do not decide whether NIS2, the Bahrain controls or the Saudi OTCC apply to you or whether you comply. The OT Security Barriers Self-Assessment does not show compliance with any law, regulation or standard, including IEC 62443. The Saudi OTCC Self-Assessment does not set the facility level. They do not represent approval by any regulator.
 
 Provided as-is, without warranty.
 
 ## Building from source
 
-`firewall-review.html`, `switch-review.html`, `gpo-review.html`, `nis2-self-assessment.html`, `bahrain-baseline-self-assessment.html` and `saudi-otcc-self-assessment.html` in the repository root are generated. To change a tool, edit its files under `src/<tool>/` and rebuild all tools, or one:
+`firewall-review.html`, `switch-review.html`, `gpo-review.html`, `nis2-self-assessment.html`, `bahrain-baseline-self-assessment.html`, `saudi-otcc-self-assessment.html` and `ot-barriers-self-assessment.html` in the repository root are generated. To change a tool, edit its files under `src/<tool>/` and rebuild all tools, or one:
 
 ```
 python3 build.py
@@ -341,7 +388,7 @@ To check the analysis after a change (needs Python Playwright):
 - `python3 tests/test_checks.py` runs the firewall samples in `tests/configs/` (FortiGate full and compact, Cisco ASA, Cisco IOS-XE and PAN-OS) and compares every check with `tests/configs/expected.json`.
 - `python3 tests/test_switch_checks.py` runs the switch samples in `tests/configs/switch/` (Cisco IOS-XE and IOS, a Cisco router, Arista EOS, Junos in both formats, NX-OS and Aruba) and compares every check with `tests/configs/switch/expected.json`.
 - `python3 tests/test_gpo_checks.py` runs the Group Policy samples in `tests/configs/gpo/` (gpresult reports in UTF-16 and UTF-8, with basic and advanced audit policy, without administrator rights and in German; GPMC reports that are linked, not linked and disabled; an unrelated page) and compares every setting with `tests/configs/gpo/expected.json`, also after baseline changes.
-- `python3 tests/test_self_assessments.py` checks the three question banks (NIS2: 45 questions, 20 checks, 15 areas; Bahrain Baseline: 55 questions, 24 checks, 18 areas; Saudi OTCC: 84 questions, 26 checks, 23 areas), their sources, the scoring rules, the example answers and the filter that is applied to a saved answers file. For the Saudi OTCC it also checks that every control is covered once at the levels in `tests/data/otcc_levels.json`, the questions per level, and the assessment windows per level.
+- `python3 tests/test_self_assessments.py` checks the four question banks (NIS2: 45 questions, 20 checks, 15 areas; Bahrain Baseline: 55 questions, 24 checks, 18 areas; Saudi OTCC: 84 questions, 26 checks, 23 areas; OT Security Barriers: 50 questions, 29 checks, 13 areas), their sources, the scoring rules, the example answers and the filter that is applied to a saved answers file. For the Saudi OTCC it also checks that every control is covered once at the levels in `tests/data/otcc_levels.json`, the questions per level, and the assessment windows per level.
 
 ## Questions and ideas
 
