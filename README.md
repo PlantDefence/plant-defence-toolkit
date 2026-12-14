@@ -11,14 +11,15 @@ Free OT security tools that run entirely on your own machine. Each tool is a sin
 | GPO Review | [`gpo-review.html`](gpo-review.html) | Compares the password, account lockout and audit policy of Windows systems with a baseline you set in the tool. Exports CSV and a PDF report. |
 | NIS2 Self-Assessment | [`nis2-self-assessment.html`](nis2-self-assessment.html) | Self-assessment of the OT environment of a site against the NIS2 Directive: 45 questions in 15 areas, with check questions that test a Yes. Exports CSV and a PDF report. |
 | Bahrain Baseline Self-Assessment | [`bahrain-baseline-self-assessment.html`](bahrain-baseline-self-assessment.html) | Self-assessment of the OT environment of a site against the Baseline Cybersecurity Controls of the NCSC of the Kingdom of Bahrain: 55 questions in 18 areas, with check questions that test a Yes. Exports CSV and a PDF report. |
+| Saudi OTCC Self-Assessment | [`saudi-otcc-self-assessment.html`](saudi-otcc-self-assessment.html) | Self-assessment of the OT environment of a facility against the Operational Technology Cybersecurity Controls (OTCC-1:2022) of the NCA of Saudi Arabia, by facility level: 84 questions at L1, 66 at L2 and 37 at L3, with check questions that test a Yes. Exports CSV and a PDF report. |
 
 ## Download and run offline
 
 These tools are meant to run on your own machine, not on a website. Configurations and policy reports contain sensitive information, so nothing here asks you to upload them anywhere.
 
-The NIS2 and Bahrain Baseline self-assessments are also built into the [Plant Defence website](https://plantdefence.net), with the same questions, checks, scoring and PDF report. The download is recommended: your answers describe your site's security gaps, and offline they never leave your machine.
+The NIS2, Bahrain Baseline and Saudi OTCC self-assessments are also built into the [Plant Defence website](https://plantdefence.net), with the same questions, checks, scoring and PDF report. The download is recommended: your answers describe your site's security gaps, and offline they never leave your machine.
 
-1. Each tool has its own releases. On the **Releases** page (on the right of this repository), open the newest release of the tool you need and download its HTML file (`firewall-review.html`, `switch-review.html`, `gpo-review.html`, `nis2-self-assessment.html` or `bahrain-baseline-self-assessment.html`).
+1. Each tool has its own releases. On the **Releases** page (on the right of this repository), open the newest release of the tool you need and download its HTML file (`firewall-review.html`, `switch-review.html`, `gpo-review.html`, `nis2-self-assessment.html`, `bahrain-baseline-self-assessment.html` or `saudi-otcc-self-assessment.html`).
 2. Check that the file has not been altered. Compare its SHA-256 hash with the value in `SHA256SUMS.txt` from the same release, for example:
    - Windows PowerShell: `Get-FileHash .\switch-review.html -Algorithm SHA256`
    - Windows command prompt: `certutil -hashfile switch-review.html SHA256`
@@ -237,6 +238,79 @@ The same as the NIS2 Self-Assessment. The scope fields on the **Setup** page are
 
 Open `bahrain-baseline-self-assessment.html`, go to **Setup** and click **Load** on *Example answers*: a made-up set of answers for a fictional site.
 
+## Saudi OTCC Self-Assessment
+
+### What it covers
+
+Questions on the Operational Technology Cybersecurity Controls (OTCC-1:2022) of the National Cybersecurity Authority (NCA) of Saudi Arabia, for the OT environment of one facility, in 23 areas that follow the subdomains of the standard. The 84 questions cover all 150 controls and subcontrols that carry a level. Where a question covers several controls, they all apply at the same levels.
+
+### Facility levels
+
+The OTCC assigns every control to one or more facility levels, and a facility applies the controls of its own level. Choose the level on the **Setup** page first: only the questions of that level are shown and scored. Without a level, the module uses L1, the strictest level, and the report says so.
+
+| Level | Criticality of the facility | Controls and subcontrols | Questions |
+|---|---|---|---|
+| L1 | High | 150, including those of L2 and L3 | 84 |
+| L2 | Moderate | 120, including those of L3 | 66 |
+| L3 | Low | 60 | 37 |
+
+The level comes from the NCA Facility Level Identification Tool, and a facility takes the level of its most critical system. The level also sets how often vulnerability assessments and penetration tests are needed (every 3, 6 or 12 months at L1, L2 or L3), and the check questions for those two use the window of the chosen level.
+
+The levels were read from the marks printed against each control in the official PDF and checked page by page; they are in [`tests/data/otcc_levels.json`](tests/data/otcc_levels.json) with the hash of the PDF. The marks add up to 150, 120 and 60, while Table 1 of the OTCC gives 151, 117 and 56. The module follows the marks.
+
+### Areas
+
+| Area | Controls | Questions at L1 / L2 / L3 | Check questions |
+|---|---|---|---|
+| 1-1 Cybersecurity policies and procedures | 1-1-1 to 1-1-3 | 2 / 2 / 2 | 1 |
+| 1-2 Cybersecurity roles and responsibilities | 1-2-1 | 2 / 2 / 1 | 1 |
+| 1-3 Cybersecurity risk management | 1-3-1 | 4 / 3 / 3 | 3 |
+| 1-4 Cybersecurity in ICS project management | 1-4-1, 1-4-2 | 2 / 2 / 1 | 1 |
+| 1-5 Cybersecurity in change management | 1-5-1 to 1-5-4 | 3 / 3 / 1 | 0 |
+| 1-6 Periodical cybersecurity review and audit | 1-6-1, 1-6-2 | 3 / 3 / 2 | 3 |
+| 1-7 Cybersecurity in human resources | 1-7-1 | 1 / 1 / 0 | 1 |
+| 1-8 Cybersecurity awareness and training | 1-8-1, 1-8-2 | 3 / 3 / 1 | 0 |
+| 2-1 Asset management | 2-1-1 | 3 / 2 / 1 | 1 |
+| 2-2 Identity and access management | 2-2-1 | 7 / 4 / 1 | 3 |
+| 2-3 System and processing facilities protection | 2-3-1 | 9 / 7 / 2 | 3 |
+| 2-4 Networks security management | 2-4-1 | 9 / 8 / 5 | 2 |
+| 2-5 Mobile devices security | 2-5-1 | 2 / 1 / 0 | 0 |
+| 2-6 Data and information protection | 2-6-1 | 3 / 2 / 1 | 0 |
+| 2-7 Cryptography | 2-7-1 | 1 / 1 / 1 | 0 |
+| 2-8 Backup and recovery management | 2-8-1 | 2 / 2 / 2 | 1 |
+| 2-9 Vulnerabilities management | 2-9-1 | 2 / 1 / 1 | 1 |
+| 2-10 Penetration testing | 2-10-1, 2-10-2 | 2 / 1 / 1 | 1 |
+| 2-11 Cybersecurity event logs and monitoring management | 2-11-1 | 5 / 3 / 2 | 1 |
+| 2-12 Cybersecurity incident and threat management | 2-12-1 | 6 / 4 / 3 | 1 |
+| 2-13 Physical security | 2-13-1 | 6 / 5 / 3 | 0 |
+| 3-1 Cybersecurity resilience aspects of business continuity management | 3-1-1 | 4 / 4 / 2 | 1 |
+| 4-1 Third-party cybersecurity | 4-1-1 | 3 / 2 / 1 | 1 |
+
+Most subdomains end with a control that asks for its requirements to be reviewed and their effectiveness measured. These 17 controls apply at L1 and L2 and are asked as one question, REV, in area 1-6. The review control for penetration testing (2-10-2) applies at L1 only and is part of a question in area 2-10.
+
+### Scoring
+
+Scoring works as in the NIS2 Self-Assessment, with 26 check questions, counting only the questions of the chosen level. Where a check asks about a date, the window follows the control: vulnerability assessments and penetration tests every 3, 6 or 12 months at L1, L2 or L3 (controls 2-9-1-3 and 2-10-1-3), the independent review every three years (1-6-2), and 12 months elsewhere.
+
+### Sources
+
+| Source | Reference and version | Publisher | Date | Last checked |
+|---|---|---|---|---|
+| [Operational Technology Cybersecurity Controls](https://cdn.nca.gov.sa/ar/otcc_en.pdf), primary source | OTCC-1:2022, version 1 of 2022, English text; the Arabic text is binding | National Cybersecurity Authority (NCA), Kingdom of Saudi Arabia | 2022, PDF dated 31 March 2022 | 14 December 2026 |
+| [OTCC Methodology and Mapping Annex](https://nca.gov.sa/en/regulatory-documents/controls-list/otcc/), facility levels | OTCCMM-1:2022 | National Cybersecurity Authority (NCA) | 2022 | 14 December 2026 |
+| [Essential Cybersecurity Controls](https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/), prerequisite, not assessed | ECC-2:2024; the OTCC refers to the numbering of ECC-1:2018 | National Cybersecurity Authority (NCA) | 2024 | 14 December 2026 |
+| [IEC 62443 series](https://webstore.iec.ch/), cross-references | | International Electrotechnical Commission (IEC) | | |
+
+The OTCC extends the Essential Cybersecurity Controls (ECC), and compliance with the ECC is a mandatory prerequisite; this module does not assess the ECC. It is not the NCA Assessment and Compliance Tool. The controls come from the Government of Saudi Arabia and IEC 62443 is an international standard; no vendor or consultancy material is used. The tool shows the same source details on its Help page and in the PDF report.
+
+### Report and saving
+
+The same as the NIS2 Self-Assessment. The scope fields on the **Setup** page are the facility level and the organisation type. The report shows the level on the cover and in the summary, and the CSV lists the levels of each question.
+
+### Try it
+
+Open `saudi-otcc-self-assessment.html`, go to **Setup** and click **Load** on *Example answers*: a made-up set of answers for a fictional facility. Change the facility level to see the questions and the score change.
+
 ## Privacy
 
 - Files and answers are read and analysed inside your browser and are never transmitted.
@@ -247,13 +321,13 @@ Open `bahrain-baseline-self-assessment.html`, go to **Setup** and click **Load**
 
 These are static reviews of configuration text. They do not test reachability, routing, NAT, the traffic that actually flows or the devices connected to a port. Results support, but do not replace, review by an engineer who knows the site and its zone and conduit model.
 
-The self-assessments are based on the answers given. They are not an audit, a certification or legal advice, and they do not decide whether NIS2 or the Bahrain controls apply to you or whether you comply. They do not represent approval by any regulator.
+The self-assessments are based on the answers given. They are not an audit, a certification or legal advice, and they do not decide whether NIS2, the Bahrain controls or the Saudi OTCC apply to you or whether you comply. The Saudi OTCC Self-Assessment does not set the facility level. They do not represent approval by any regulator.
 
 Provided as-is, without warranty.
 
 ## Building from source
 
-`firewall-review.html`, `switch-review.html`, `gpo-review.html`, `nis2-self-assessment.html` and `bahrain-baseline-self-assessment.html` in the repository root are generated. To change a tool, edit its files under `src/<tool>/` and rebuild all tools, or one:
+`firewall-review.html`, `switch-review.html`, `gpo-review.html`, `nis2-self-assessment.html`, `bahrain-baseline-self-assessment.html` and `saudi-otcc-self-assessment.html` in the repository root are generated. To change a tool, edit its files under `src/<tool>/` and rebuild all tools, or one:
 
 ```
 python3 build.py
@@ -267,7 +341,7 @@ To check the analysis after a change (needs Python Playwright):
 - `python3 tests/test_checks.py` runs the firewall samples in `tests/configs/` (FortiGate full and compact, Cisco ASA, Cisco IOS-XE and PAN-OS) and compares every check with `tests/configs/expected.json`.
 - `python3 tests/test_switch_checks.py` runs the switch samples in `tests/configs/switch/` (Cisco IOS-XE and IOS, a Cisco router, Arista EOS, Junos in both formats, NX-OS and Aruba) and compares every check with `tests/configs/switch/expected.json`.
 - `python3 tests/test_gpo_checks.py` runs the Group Policy samples in `tests/configs/gpo/` (gpresult reports in UTF-16 and UTF-8, with basic and advanced audit policy, without administrator rights and in German; GPMC reports that are linked, not linked and disabled; an unrelated page) and compares every setting with `tests/configs/gpo/expected.json`, also after baseline changes.
-- `python3 tests/test_self_assessments.py` checks both question banks (NIS2: 45 questions, 20 checks, 15 areas; Bahrain Baseline: 55 questions, 24 checks, 18 areas), their sources, the scoring rules, the example answers and the filter that is applied to a saved answers file.
+- `python3 tests/test_self_assessments.py` checks the three question banks (NIS2: 45 questions, 20 checks, 15 areas; Bahrain Baseline: 55 questions, 24 checks, 18 areas; Saudi OTCC: 84 questions, 26 checks, 23 areas), their sources, the scoring rules, the example answers and the filter that is applied to a saved answers file. For the Saudi OTCC it also checks that every control is covered once at the levels in `tests/data/otcc_levels.json`, the questions per level, and the assessment windows per level.
 
 ## Questions and ideas
 

@@ -1,6 +1,7 @@
 """Check the self-assessment modules: question banks, sources, scoring rules, example answers and the saved-file filter.
 
-Covers nis2-self-assessment.html and bahrain-baseline-self-assessment.html.
+Covers nis2-self-assessment.html, bahrain-baseline-self-assessment.html and saudi-otcc-self-assessment.html.
+For the OTCC it also checks the facility levels against tests/data/otcc_levels.json, read from the NCA PDF.
 Needs Python Playwright (pip install playwright; playwright install chromium)."""
 import json, pathlib, sys
 from playwright.sync_api import sync_playwright
@@ -28,6 +29,16 @@ MODULES = {
         "example": {"overall": 0.542, "counts": [55, 13, 5, 16, 15, 10, 1], "gaps": ["1.3.4", "1.5.4", "2.1.4"]},
         "scope_bad": {"entityType": "Other", "sector": "Space"},
     },
+    "saudi-otcc-self-assessment.html": {
+        "areas": 23, "questions": 84, "checks": 26,
+        "per_area": [2, 2, 4, 2, 3, 3, 1, 3, 3, 7, 9, 9, 2, 3, 1, 2, 2, 2, 5, 6, 6, 4, 3],
+        "cases": [("2-2-1-7", {"a": "yes", "c": "all"}, "verified", 1), ("2-2-1-7", {"a": "yes", "c": "some"}, "unverified", 0.5),
+                  ("1-3-1-4", {"a": "yes", "c": "approved"}, "verified", 1), ("1-6-2", {"a": "yes", "c": "recent"}, "verified", 1),
+                  ("2-4-1-4", {"a": "na"}, "na", None), ("2-12-1-1", {"a": "yes"}, "yes", 1), ("REV", {"a": "partly"}, "partly", 0.5)],
+        "example": {"overall": 0.558, "counts": [84, 31, 8, 17, 20, 15, 1], "gaps": ["1-3-1-5", "1-5-3-5", "1-6-2"]},
+        "scope_bad": {"level": "L4, very high", "orgType": "Other"},
+        "levels": True,
+    },
 }
 
 fails = 0
@@ -48,7 +59,7 @@ with sync_playwright() as p:
         bank = pg.evaluate("""() => ({ areas: QB_AREAS.length, questions: QB_QUESTIONS.length,
           checks: QB_QUESTIONS.filter(q => q.check).length,
           perArea: QB_AREAS.map(a => QB_QUESTIONS.filter(q => q.area === a.id).length),
-          everyCheckCanPass: QB_QUESTIONS.filter(q => q.check).every(q => q.check.options.some(o => o.ok)),
+          everyCheckCanPass: QB_QUESTIONS.filter(q => q.check).every(q => q.check.options.some(o => o.ok || (o.okAt && o.okAt.length))),
           missing: QB_QUESTIONS.filter(q => !q.q || !q.help || !q.action || !q.art || !q.title).map(q => q.id),
           source: (s => [!!s.title, /^https:\\/\\//.test(s.url), !!s.date, !!s.checked, !!s.cover])(QB_META.sources[0]) })""")
         check("areas", bank["areas"], spec["areas"])
@@ -78,6 +89,32 @@ with sync_playwright() as p:
         check("unknown scope values dropped", got["scope"], [""] * len(spec["scope_bad"]))
         rejected = pg.evaluate("() => { try { applySnapshot({ tool: 'other', answers: {} }); return false; } catch (e) { return true; } }")
         check("file from another tool rejected", rejected, True)
+        if spec.get("levels"):
+            fx = json.loads((ROOT / "tests" / "data" / "otcc_levels.json").read_text())["levels"]
+            got = pg.evaluate("""(fx) => { const seen = {}, bad = [];
+              QB_QUESTIONS.forEach(q => q.covers.forEach(c => {
+                if (!fx[c]) bad.push('not in the standard: ' + c);
+                else if (fx[c].join() !== q.levels.join()) bad.push(q.id + ' covers ' + c + ' at ' + fx[c].join() + ' but is ' + q.levels.join());
+                if (seen[c]) bad.push(c + ' covered twice'); seen[c] = 1; }));
+              Object.keys(fx).forEach(c => { if (!seen[c]) bad.push('not covered: ' + c); });
+              return bad; }""", fx)
+            check("every control covered once, at the levels marked in the standard", got, [])
+            got = pg.evaluate("""() => { const opts = QB_META.scope.find(f => f.key === QB_META.levelKey).options;
+              const at = v => { State.scope = scopeEmpty(); State.scope.level = v; return [qbQuestions().length, qbAreas().length, levelAssumed()]; };
+              return [at(''), at(opts[0]), at(opts[1]), at(opts[2])]; }""")
+            check("questions, areas and assumed level at none, L1, L2, L3", got, [[84, 23, True], [84, 23, False], [66, 23, False], [37, 21, False]])
+            got = pg.evaluate("""() => { const opts = QB_META.scope.find(f => f.key === QB_META.levelKey).options;
+              return ['3m', '6m', '12m', 'older'].map(c => opts.map(v => { State.scope.level = v; State.answers = { '2-9-1-1': { a: 'yes', c } };
+                return qbResult(Q_BY_ID['2-9-1-1']).state === 'verified'; })); }""")
+            check("assessment window by level (3, 6, 12 months)", got, [[True, True, True], [False, True, True], [False, False, True], [False, False, False]])
+            got = pg.evaluate("""() => { const opts = QB_META.scope.find(f => f.key === QB_META.levelKey).options;
+              return opts.map(v => { State.scope.level = v; return checkQ(Q_BY_ID['2-10-1-3']); }); }""")
+            check("check question names the level window", [g.split('At ')[1] for g in got],
+                  ["L1 the standard asks for one every 3 months.", "L2 the standard asks for one every 6 months.", "L3 the standard asks for one every 12 months."])
+            got = pg.evaluate("""() => { const opts = QB_META.scope.find(f => f.key === QB_META.levelKey).options;
+              return opts.map(v => { State.scope = scopeEmpty(); State.scope.level = v; State.answers = JSON.parse(JSON.stringify(EXAMPLE_ANSWERS));
+                const s = qbSummary(); return [Math.round(s.overall * 1000) / 1000, s.total, s.answered]; }); }""")
+            check("example at L1, L2, L3", got, [[0.558, 84, 84], [0.623, 66, 66], [0.689, 37, 37]])
     print("\npage errors:", errs)
     fails += len(errs)
     b.close()

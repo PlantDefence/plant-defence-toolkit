@@ -1,5 +1,14 @@
 # Changelog
 
+## Saudi OTCC Self-Assessment 1.0 (2026-12-14)
+
+- First version. Self-assessment of the OT environment of a facility against the Operational Technology Cybersecurity Controls (OTCC-1:2022) of the National Cybersecurity Authority (NCA) of Saudi Arabia: 84 questions in the 23 subdomains of the standard, covering all 150 controls and subcontrols that carry a level.
+- By facility level: choose L1, L2 or L3 on the Setup page and only the questions of that level are shown and scored (84, 66 and 37). Without a level, the module uses L1 and the report says so. The levels were read from the marks in the official PDF; they add up to 150, 120 and 60, while Table 1 of the OTCC gives 151, 117 and 56.
+- 26 questions have a check question after Yes. The windows for vulnerability assessments and penetration tests follow the level: every 3, 6 or 12 months at L1, L2 or L3.
+- The level is shown on the cover, in the summary and method of the PDF report, and in the CSV export, which also lists the levels of each question.
+- Source details (title, reference, publisher, version, date, link and last checked) on the Help page, under the page title, in the CSV export and in the PDF report. The ECC is listed as a prerequisite that is not assessed here.
+- Same scoring, PDF layout, saving and privacy model as the other self-assessments. It is also built into the Plant Defence website.
+
 ## Bahrain Baseline Self-Assessment 1.0 (2026-12-07)
 
 - First version. Self-assessment of the OT environment of a site against the Baseline Cybersecurity Controls (NCSC-CP-D22-0001, January 2022) of the National Cyber Security Center of the Kingdom of Bahrain: 55 questions in 18 areas that follow the subdomains of the standard.
